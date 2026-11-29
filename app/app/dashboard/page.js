@@ -815,7 +815,7 @@ export default function DashboardPage() {
                     margin: 0,
                   }}
                 >
-                  Hiring, beautifully organized
+                  Recruitment Overview
                 </h1>
 
                 <p
@@ -825,7 +825,7 @@ export default function DashboardPage() {
                     margin: "10px 0 0",
                   }}
                 >
-                  One focused workspace for your people, pipeline and progress.
+                  Track your hiring activity and manage your pipeline.
                 </p>
               </div>
 
@@ -859,8 +859,8 @@ export default function DashboardPage() {
               <div className="im2-quickstart-heading">
                 <div>
                   <span className="im2-eyebrow">YOUR DAILY WORKFLOW</span>
-                  <h2>What would you like to do today?</h2>
-                  <p>Jump straight to the work that moves hiring forward.</p>
+                  <h2>Quick actions</h2>
+                  <p></p>
                 </div>
                 <span className="im2-quickstart-mark" aria-hidden="true">✦</span>
               </div>
