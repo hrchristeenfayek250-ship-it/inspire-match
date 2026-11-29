@@ -68,7 +68,6 @@ export default function AppLayout({ children }) {
           <ATSNavigation className="im6-nav" onNavigate={() => setMobileOpen(false)} />
         </div>
         <div className="im6-sidebar-footer">
-          <Link href="/app/team" onClick={() => setMobileOpen(false)}><span aria-hidden="true">⚙</span> Team & workspace</Link>
           <button type="button" disabled={loggingOut} onClick={signOut}><span aria-hidden="true">⇥</span> {loggingOut ? "Signing out..." : "Sign out"}</button>
         </div>
       </aside>
@@ -80,7 +79,6 @@ export default function AppLayout({ children }) {
             <div className="im6-location"><span>Workspace</span><span aria-hidden="true">/</span><strong>{title}</strong></div>
           </div>
           <div className="im6-topbar-right">
-            <Link href="/app/candidates/upload" className="im6-top-action"><span aria-hidden="true">＋</span> Add candidate</Link>
             <Link href="/app/notifications" className="im6-notification-link" aria-label="Notifications" title="Notifications">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
             </Link>
