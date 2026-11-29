@@ -2798,3 +2798,23 @@ a {
 .im2-workspace .offers-content section { border-radius:12px !important; border-color:#eadfe4 !important; }
 @media(max-width:900px) { .im2-workspace .ops-layout,.im2-workspace .offers-workspace { grid-template-columns:1fr !important; } .im2-workspace .ops-main { padding:0 16px 30px !important; } .im5-offers-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:540px) { .im5-offers-stats { gap:8px; } .im5-offer-stat { padding:14px; } .im2-workspace .ops-page-intro h1,.im2-workspace .im5-offers-heading h1 { font-size:24px !important; } }
+
+/* IM5: interview workflow information hierarchy */
+.im2-workspace .interviews-shell { grid-template-columns:240px minmax(0,1fr) !important; background:#faf6f3 !important; }
+.im2-workspace .interviews-sidebar { position:sticky; top:0; height:100vh; overflow-y:auto; background:#471e35 !important; padding:16px 12px !important; }
+.im2-workspace .interviews-navigation :is(.inspire-nav-link,.inspire-nav-more) { color:#f3e6ec !important; background:transparent !important; border:0 !important; }
+.im2-workspace .interviews-navigation .inspire-nav-link.active { background:#763951 !important; color:white !important; }
+.im2-workspace .interviews-navigation .inspire-nav-link:hover,.im2-workspace .interviews-navigation .inspire-nav-more:hover { background:#6a3551 !important; color:white !important; }
+.im2-workspace .interviews-shell > main.interviews-content { padding:26px clamp(16px,2.4vw,32px) 42px !important; background:#faf6f3 !important; }
+.im5-interviews-heading { display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:18px; margin-bottom:23px; }
+.im2-workspace .im5-interviews-heading h1 { color:#471e35 !important; margin:7px 0 6px !important; font-size:27px !important; letter-spacing:-.04em !important; line-height:1.2 !important; }
+.im5-interviews-heading p { margin:0; color:#8b7784; font-size:13px; }
+.im5-interview-action { min-height:40px; display:inline-flex; align-items:center; gap:14px; background:#632740 !important; color:#fff !important; padding:11px 16px; border-radius:8px; text-decoration:none !important; font-size:12px; font-weight:700; }
+.im2-workspace .interviews-content>section { border:1px solid #eadfe5 !important; background:#fffdfb !important; border-radius:12px !important; padding:20px !important; margin-bottom:18px !important; box-shadow:none !important; }
+.im2-workspace .interviews-content>section h2 { color:#471e35 !important; font-size:18px !important; }
+.im2-workspace .interviews-content>section>div:nth-child(2)>div { background:#faf6f8 !important; border:1px solid #eee4e9 !important; box-shadow:none !important; border-radius:10px !important; padding:15px !important; }
+.im2-workspace .interviews-content>section>div:nth-child(2)>div>div { color:#471e35 !important; font-size:26px !important; }
+.im2-workspace .interviews-content :is(input,select,textarea) { border-color:#e3d9df !important; background:#fff !important; color:#362937 !important; border-radius:9px !important; }
+.im2-workspace .interviews-content :is(input,select,textarea):focus-visible { outline:2px solid #b48ca0 !important; outline-offset:1px; }
+@media(max-width:900px) { .im2-workspace .interviews-shell { grid-template-columns:1fr !important; } .im2-workspace .interviews-sidebar { height:auto !important; position:static; } }
+@media(max-width:600px) { .im2-workspace .interviews-shell>main.interviews-content { padding:18px 14px 32px !important; } .im2-workspace .im5-interviews-heading h1 { font-size:24px !important; } }
