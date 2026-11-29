@@ -2990,3 +2990,34 @@ a {
  .im6-page :is(.im-content,.jm-content,.imc-content,.pl-content,.interviews-content,.offers-content,.ops-main,.ir-workspace) {padding:18px 0 24px !important;}
 }
 @media(prefers-reduced-motion:reduce) { .im6-sidebar {transition:none;} }
+
+
+/* IM6 module compatibility — additional live routes found in repository audit */
+.im6-page :is(.ic-sidebar,.nc-sidebar,.ac-sidebar,.today-sidebar,.ik-sidebar) {display:none !important;}
+.im6-page :is(.cp-mobile-navigation,.ex-mobile-navigation,.im-home-mobile-nav) {display:none !important;}
+.im6-page :is(.ic-shell,.nc-layout,.ac-shell,.ac-layout,.today-layout,.ik-shell,.hm-layout) {
+ display:block !important; width:100% !important; max-width:none !important;
+ min-width:0 !important; grid-template-columns:minmax(0,1fr) !important;
+ background:transparent !important; min-height:0 !important;
+}
+.im6-page :is(.ic-content,.nc-content,.ac-content,.today-content,.ik-content,.hm-main) {
+ width:100% !important; max-width:none !important; min-width:0 !important;
+ margin:0 !important; padding:26px 0 32px !important;
+ background:transparent !important;
+}
+.im6-page :is(.ic-shell,.nc-layout,.ac-shell,.today-layout,.ik-shell) :is(h1,h2) {
+ font-family:var(--im6-font) !important;color:#382a37 !important;
+}
+.im6-page :is(.ic-shell,.nc-layout,.ac-shell,.today-layout,.ik-shell) h1 {
+ font-size:25px !important; font-weight:700 !important; letter-spacing:-.035em !important;
+}
+.im6-page :is(.ic-shell,.nc-layout,.ac-shell,.today-layout,.ik-shell) h2 {
+ font-size:17px !important; font-weight:650 !important;
+}
+.im6-page .im-home-mobile-nav {display:none !important;}
+.im6-page .im-home-sidebar {display:none !important;}
+.im6-page .im-home-content {width:100% !important;max-width:none !important;min-width:0 !important;margin:0 !important;padding:26px 0 32px !important;}
+.im6-page :is(.ir-root,.im-home-root,.ex-root,.tm-root) {width:100% !important;max-width:none !important;background:transparent !important;padding:0 !important;}
+@media(max-width:560px) {
+ .im6-page :is(.ic-content,.nc-content,.ac-content,.today-content,.ik-content,.hm-main,.im-home-content) {padding:18px 0 24px !important;}
+}
