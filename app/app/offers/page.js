@@ -478,21 +478,7 @@ async function handleSubmitForApproval(offer) {
 >
   <h2 style={{ margin: 0 }}>Employment Offers</h2>
 
-  <button
-    type="button"
-    onClick={beginCreateOffer}
-    style={{
-      background: "#176b4a",
-      color: "#ffffff",
-      border: "none",
-      borderRadius: 10,
-      padding: "12px 20px",
-      fontWeight: 700,
-      cursor: "pointer",
-    }}
-  >
-    + Create Offer
-  </button>
+
 </div>
 
             <select
