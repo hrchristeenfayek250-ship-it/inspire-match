@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ATSNavigation from "@/components/ATSNavigation";
 import { supabase } from "@/lib/supabase";
 
 const stages = [
@@ -1941,31 +1942,7 @@ table th {
           </div>
         </div>
 
-        <div className="ir-nav-label">WORKSPACE</div>
-
-        <nav className="ir-nav">
-          {[
-            ["Overview", "/app/dashboard", "◫"],
-            ["Jobs", "/app/jobs", "▣"],
-            ["Candidates", "/app/candidates", "♙"],
-            ["Pipeline", "/app/pipeline", "⇄"],
-            ["AI Matching", "/app/matching", "✧"],
-            ["Reports", "/app/reports", "▥"],
-            ["Executive", "/app/executive", "◈"],
-            ["Team", "/app/team", "♧"],
-          ].map(([label, href, icon]) => (
-            <Link
-              key={href}
-              href={href}
-              className={
-                href === "/app/reports" ? "active" : ""
-              }
-            >
-              <span>{icon}</span>
-              {label}
-            </Link>
-          ))}
-        </nav>
+        <ATSNavigation className="ir-nav im4-reports-nav" />
 
         <div className="ir-nav-footer">
           <Link href="/">↗ ATS Home</Link>
@@ -1974,28 +1951,7 @@ table th {
 
       <div className="ir-workspace">
         <div className="ir-screen no-print">
-          <div className="ir-mobile-nav">
-            {[
-              ["Overview", "/app/dashboard"],
-              ["Jobs", "/app/jobs"],
-              ["Candidates", "/app/candidates"],
-              ["Pipeline", "/app/pipeline"],
-              ["AI Matching", "/app/matching"],
-              ["Reports", "/app/reports"],
-              ["Executive", "/app/executive"],
-              ["Team", "/app/team"],
-            ].map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                className={
-                  href === "/app/reports" ? "active" : ""
-                }
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
+          <div className="ir-mobile-nav"><ATSNavigation className="im4-reports-mobile-nav" /></div>
 
           <div className="ir-breadcrumb">
             Workspace / <strong>Reports & Analytics</strong>
