@@ -855,169 +855,65 @@ export default function DashboardPage() {
               </div>
             </header>
 
-            <section aria-label="Quick recruiting actions" className="im2-quickstart">
-              <div className="im2-quickstart-heading">
-                <div>
-                  <span className="im2-eyebrow">YOUR DAILY WORKFLOW</span>
-                  <h2>Quick actions</h2>
-                  <p></p>
-                </div>
-                <span className="im2-quickstart-mark" aria-hidden="true">✦</span>
-              </div>
-              <div className="im2-action-grid">
-                <Link className="im2-action-card" href="/app/jobs">
-                  <span className="im2-action-icon" aria-hidden="true">▣</span>
-                  <span><strong>Manage jobs</strong><small>Open or update requisitions</small></span>
-                  <span aria-hidden="true" className="im2-action-arrow">↗</span>
-                </Link>
-                <Link className="im2-action-card" href="/app/candidates/upload">
-                  <span className="im2-action-icon" aria-hidden="true">↥</span>
-                  <span><strong>Upload a CV</strong><small>Add talent with AI assistance</small></span>
-                  <span aria-hidden="true" className="im2-action-arrow">↗</span>
-                </Link>
-                <Link className="im2-action-card" href="/app/pipeline">
-                  <span className="im2-action-icon" aria-hidden="true">⇄</span>
-                  <span><strong>Review pipeline</strong><small>Move candidates forward</small></span>
-                  <span aria-hidden="true" className="im2-action-arrow">↗</span>
-                </Link>
-                <Link className="im2-action-card" href="/app/interviews">
-                  <span className="im2-action-icon" aria-hidden="true">◷</span>
-                  <span><strong>Interviews</strong><small>Schedule and evaluate</small></span>
-                  <span aria-hidden="true" className="im2-action-arrow">↗</span>
-                </Link>
-              </div>
-            </section>
-
-            <div
-              id="notifications-panel"
-              style={{
-                display: "flex",
-                justifyContent: "flex-end",
-                marginBottom: 10,
-              }}
-            />
-
+            <div id="notifications-panel" className="im4-notifications-anchor" />
             {error && (
-              <Panel
-                style={{
-                  borderColor: "#e6cba9",
-                  padding: 18,
-                  color: "#946326",
-                  marginBottom: 18,
-                }}
-              >
-                {error}
-
-                <button
-                  onClick={loadDashboard}
-                  style={{
-                    marginLeft: 12,
-                    cursor: "pointer",
-                  }}
-                >
-                  Retry
-                </button>
-              </Panel>
+              <div className="im4-error" role="alert">
+                <span>{error}</span>
+                <button type="button" onClick={loadDashboard}>Retry</button>
+              </div>
             )}
 
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 12,
-                alignItems: "center",
-                margin: "20px 0 17px",
-              }}
-            >
-              <h2
-                style={{
-                  fontSize: 16,
-                  fontWeight: 800,
-                  margin: 0,
-                }}
-              >
-                Performance at a glance
-              </h2>
-
-              <span
-                style={{
-                  color: "#8a96a3",
-                  fontSize: 12,
-                }}
-              >
-                Recruitment data
-              </span>
-            </div>
-
-            {/* KPI CARDS */}
-
-            <div className="im-kpis">
-              <Metric
-                label="Total Candidates"
-                value={
-                  loading
-                    ? "—"
-                    : candidates.length
-                }
-                icon="♙"
-                note="Profiles in your database"
-              />
-
-              <Metric
-                label="Active Jobs"
-                value={
-                  loading
-                    ? "—"
-                    : analytics.activeJobs
-                }
-                icon="▣"
-                note="Open recruitment opportunities"
-              />
-
-              <Metric
-                label="In Screening"
-                value={
-                  loading
-                    ? "—"
-                    : analytics.distribution[1].count
-                }
-                icon="◉"
-                note="Candidates under review"
-              />
-
-              <Metric
-                label="Interviews"
-                value={
-                  loading
-                    ? "—"
-                    : analytics.distribution[2].count
-                }
-                icon="▤"
-                note="In interview stage"
-              />
-
-              <Metric
-                label="Shortlisted"
-                value={
-                  loading
-                    ? "—"
-                    : analytics.distribution[3].count
-                }
-                icon="☆"
-                note="Potential hires"
-              />
-
-              <Metric
-                label="Hired"
-                value={
-                  loading
-                    ? "—"
-                    : analytics.hired
-                }
-                icon="✓"
-                note="Successfully hired"
-              />
-            </div>
+            <section className="im4-overview" aria-label="Recruitment snapshot and daily actions">
+              <div className="im4-overview-main">
+                <div className="im4-section-heading">
+                  <div>
+                    <span className="im4-eyebrow">LIVE WORKSPACE</span>
+                    <h2>Hiring snapshot</h2>
+                    <p>Everything important in one clear view.</p>
+                  </div>
+                  <Link href="/app/reports" className="im4-text-link">Open analytics <span aria-hidden="true">↗</span></Link>
+                </div>
+                <div className="im4-stat-grid">
+                  <Link href="/app/jobs" className="im4-stat">
+                    <span className="im4-stat-label">Open jobs</span>
+                    <strong>{loading ? "—" : analytics.activeJobs}</strong>
+                    <span className="im4-stat-foot">Active requisitions <span aria-hidden="true">↗</span></span>
+                  </Link>
+                  <Link href="/app/candidates" className="im4-stat">
+                    <span className="im4-stat-label">Candidates</span>
+                    <strong>{loading ? "—" : candidates.length}</strong>
+                    <span className="im4-stat-foot">Profiles in database <span aria-hidden="true">↗</span></span>
+                  </Link>
+                  <Link href="/app/pipeline" className="im4-stat">
+                    <span className="im4-stat-label">In screening</span>
+                    <strong>{loading ? "—" : analytics.distribution[1].count}</strong>
+                    <span className="im4-stat-foot">Require review <span aria-hidden="true">↗</span></span>
+                  </Link>
+                  <Link href="/app/interviews" className="im4-stat">
+                    <span className="im4-stat-label">In interview</span>
+                    <strong>{loading ? "—" : analytics.distribution[2].count}</strong>
+                    <span className="im4-stat-foot">In interview stage <span aria-hidden="true">↗</span></span>
+                  </Link>
+                </div>
+                <div className="im4-overview-foot">
+                  <span><b>{loading ? "—" : analytics.distribution[3].count}</b> shortlisted</span>
+                  <span className="im4-foot-separator" aria-hidden="true" />
+                  <span><b>{loading ? "—" : analytics.hired}</b> hired</span>
+                  <Link href="/app/pipeline">View full pipeline <span aria-hidden="true">→</span></Link>
+                </div>
+              </div>
+              <aside className="im4-work-panel" aria-label="Daily recruiting tasks">
+                <span className="im4-eyebrow">GET THINGS DONE</span>
+                <h2>Quick actions</h2>
+                <p>Start where you need to work.</p>
+                <div className="im4-action-list">
+                  <Link href="/app/jobs"><span className="im4-action-symbol" aria-hidden="true">＋</span><span><strong>Manage jobs</strong><small>Create or update a requisition</small></span><span aria-hidden="true">→</span></Link>
+                  <Link href="/app/candidates/upload"><span className="im4-action-symbol" aria-hidden="true">↑</span><span><strong>Upload a CV</strong><small>Import with AI parsing</small></span><span aria-hidden="true">→</span></Link>
+                  <Link href="/app/pipeline"><span className="im4-action-symbol" aria-hidden="true">⇄</span><span><strong>Review pipeline</strong><small>Progress your candidates</small></span><span aria-hidden="true">→</span></Link>
+                  <Link href="/app/interviews"><span className="im4-action-symbol" aria-hidden="true">▦</span><span><strong>Interviews</strong><small>Schedule and evaluate</small></span><span aria-hidden="true">→</span></Link>
+                </div>
+              </aside>
+            </section>
 
             {/* RECRUITMENT INTELLIGENCE */}
 
