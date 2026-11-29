@@ -1,12 +1,14 @@
 "use client";
 
-import { Playfair_Display, Montserrat, Allura, Inter } from "next/font/google";
+import { Playfair_Display, Montserrat, Allura, Inter, Inter } from "next/font/google";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import "./globals.css";
 import { supabase } from "@/lib/supabase";
 
 const workspaceFont = Inter({ subsets: ["latin"], variable: "--font-workspace", display: "swap" });
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-workspace", display: "swap" });
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -124,7 +126,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${montserrat.variable} ${allura.variable} ${workspaceFont.variable}`}
+      className={`${playfair.variable} ${montserrat.variable} ${allura.variable} ${inter.variable} ${workspaceFont.variable}`}
     >
       <head>
         <title>Inspire Match | AI-Powered Recruitment by Hire &amp; Inspire</title>
@@ -132,9 +134,9 @@ export default function RootLayout({ children }) {
           name="description"
           content="Inspire Match is an AI-powered recruitment workspace. Explore the platform and request a private demo with our Sales team."
         />
-        <meta name="theme-color" content="#174c39" />
+        <meta name="theme-color" content="#471e35" />
       </head>
-      <body>
+      <body className={!isPublic ? "im2-workspace" : undefined}>
         {guardError && isChecking ? (
           <main style={{
             minHeight: "100vh",
