@@ -2595,3 +2595,49 @@ a {
   .inspire-nav.im3-nav .inspire-nav-link,
   .inspire-nav.im3-nav .inspire-nav-more { transition:none !important; }
 }
+
+
+/* INSPIRE MATCH 3 — DAILY WORKSPACE DENSITY & HIERARCHY */
+.im-dashboard .im2-quickstart {
+  margin: 0 0 22px !important; padding: 20px 22px !important;
+  border-radius: 12px !important; box-shadow:none !important;
+  background:var(--im3-surface) !important; border-color:var(--im3-border) !important;
+}
+.im-dashboard .im2-quickstart-heading { margin-bottom: 15px !important; }
+.im-dashboard .im2-quickstart h2 {
+  font-family:var(--im3-font) !important; font-size:18px !important;
+  letter-spacing:-.025em !important; font-weight:700 !important;
+}
+.im-dashboard .im2-quickstart p { font-size:12px !important; }
+.im-dashboard .im2-quickstart-mark { width:32px; height:32px; font-size:16px; }
+.im-dashboard .im2-action-grid { gap:10px !important; }
+.im-dashboard .im2-action-card {
+  min-height:100px !important; border-radius:10px !important; padding:13px !important;
+  box-shadow:none !important; gap:8px !important; background:#fff !important;
+}
+.im-dashboard .im2-action-icon { width:28px; height:28px; font-size:17px; border-radius:8px; }
+.im-dashboard .im2-action-card strong { font-size:12px !important; font-weight:700 !important; }
+.im-dashboard .im2-action-card small { font-size:11px !important; }
+.im-dashboard .im2-action-card:hover { box-shadow: 0 3px 10px rgba(71,30,53,.06) !important; transform:none !important; }
+.im-dashboard .im-top { margin-bottom:20px !important; }
+.im-dashboard .im-content .im-kpis > * { border-radius:12px !important; box-shadow:none !important; }
+.im-dashboard .im-content .im-charts > *,
+.im-dashboard .im-content .im-signals > * {
+  box-shadow:none !important; border:1px solid var(--im3-border) !important;
+  border-radius:12px !important;
+}
+.im-dashboard .im-content > div > h2 { font-size:17px !important; }
+.im3-primary-links { display:grid; gap:2px; }
+.inspire-nav.im3-nav .im3-primary-links .inspire-nav-link {
+  white-space:normal !important;
+}
+@media(min-width:901px) {
+  .inspire-nav.im3-nav-collapsed .im3-primary-links {
+    display:grid !important; gap:4px !important;
+  }
+}
+@media(max-width:600px) {
+  .im-dashboard .im2-quickstart { padding:16px !important; }
+  .im-dashboard .im2-action-card { min-height:104px !important; }
+  .im-dashboard .im2-action-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
