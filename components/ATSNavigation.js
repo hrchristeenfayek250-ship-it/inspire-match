@@ -160,9 +160,17 @@ export default function ATSNavigation({
   ];
   const core = visibleNavigation.filter(([, href]) => accessState !== "hr" || CORE_HR_PATHS.has(href));
   return (
-    <nav className={`inspire-nav ${className}`.trim()} aria-label="Main navigation">
-      <div className="inspire-nav-kicker">WORKSPACE</div>
-      {core.map(renderLink)}
+    <nav className={`inspire-nav im3-nav ${collapsed ? "im3-nav-collapsed" : ""} ${className}`.trim()} aria-label="Main navigation">
+      <div className="im3-nav-toolbar">
+        <span className="im3-nav-heading">WORKSPACE</span>
+        <button type="button" className="im3-collapse-toggle"
+          aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
+          aria-expanded={!collapsed} title={collapsed ? "Expand navigation" : "Collapse navigation"}
+          onClick={() => setCollapsed((value) => !value)}>
+          {collapsed ? "»" : "«"}
+        </button>
+      </div>
+      <div className="im3-primary-links">{core.map(renderLink)}</div>
       {accessState === "hr" && <div className="inspire-nav-secondary">
         {groups.map(([label, paths], index) => {
           const items = visibleNavigation.filter(([, href]) => paths.includes(href));
