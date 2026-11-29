@@ -2818,3 +2818,175 @@ a {
 .im2-workspace .interviews-content :is(input,select,textarea):focus-visible { outline:2px solid #b48ca0 !important; outline-offset:1px; }
 @media(max-width:900px) { .im2-workspace .interviews-shell { grid-template-columns:1fr !important; } .im2-workspace .interviews-sidebar { height:auto !important; position:static; } }
 @media(max-width:600px) { .im2-workspace .interviews-shell>main.interviews-content { padding:18px 14px 32px !important; } .im2-workspace .im5-interviews-heading h1 { font-size:24px !important; } }
+
+
+/* INSPIRE MATCH 6 — UNIFIED WORKSPACE PRODUCT SHELL. Do not style public pages. */
+.im6-app {
+ --im6-bg:#f7f5f5; --im6-panel:#fff; --im6-edge:#ebe5e9;
+ --im6-ink:#29242b; --im6-muted:#777079; --im6-purple:#65364d;
+ --im6-hover:#f6eff3; --im6-font:var(--font-workspace),Inter,Arial,sans-serif;
+ display:grid; grid-template-columns:242px minmax(0,1fr); min-height:100vh;
+ background:var(--im6-bg); color:var(--im6-ink); font-family:var(--im6-font);
+}
+.im6-app *, .im6-app *::before, .im6-app *::after {box-sizing:border-box;}
+.im6-app :is(h1,h2,h3,h4,input,textarea,button,select) {font-family:var(--im6-font) !important;}
+.im6-sidebar {
+ position:sticky; top:0; align-self:start; height:100vh; min-height:0;
+ display:flex; flex-direction:column; background:#fff !important;
+ border-right:1px solid var(--im6-edge); z-index:30; padding:0;
+}
+.im6-brand-row {
+ display:flex; align-items:center; justify-content:space-between;
+ border-bottom:1px solid var(--im6-edge); min-height:76px; padding:15px 19px;
+}
+.im6-brand {display:flex; gap:11px; align-items:center; min-width:0; text-decoration:none !important;}
+.im6-brand-symbol {
+ background:#65364d; border-radius:10px; color:white;
+ display:grid; place-items:center; height:36px; width:36px;
+ flex:0 0 36px; font:700 22px Georgia,serif !important;
+}
+.im6-brand-words {display:flex; flex-direction:column; gap:3px; line-height:1.2;}
+.im6-brand-words strong {color:#382735; font-size:16px; font-weight:750; letter-spacing:-.04em;}
+.im6-brand-words small {color:#938791; font-size:8px; font-weight:750; letter-spacing:.12em;}
+.im6-workspace-label {display:flex; align-items:center; gap:8px; margin:21px 20px 9px; color:#8a7783; font-size:10px; font-weight:750; letter-spacing:.11em;}
+.im6-workspace-dot {width:7px;height:7px;border-radius:50%;background:#b899a7;}
+.im6-nav-scroll {overflow:auto; min-height:0; flex:1; padding:0 10px 15px;}
+.im6-app .im6-nav.inspire-nav {
+ display:flex !important; flex-direction:column !important; gap:4px !important;
+ background:none !important; padding:0 !important; width:100%;
+}
+.im6-app .im6-nav .im3-nav-toolbar {display:none !important;}
+.im6-app .im6-nav .im3-primary-links {display:flex;flex-direction:column;gap:3px;}
+.im6-app .im6-nav :is(.inspire-nav-link,.inspire-nav-more) {
+ display:flex !important; align-items:center !important; gap:11px !important;
+ width:100% !important; min-width:0 !important; min-height:42px !important;
+ border:1px solid transparent !important; border-radius:9px !important;
+ padding:10px 12px !important; color:#716773 !important; background:transparent !important;
+ text-decoration:none !important; font:550 13px var(--im6-font) !important;
+ box-shadow:none !important; white-space:normal !important; text-align:left !important;
+}
+.im6-app .im6-nav :is(.inspire-nav-link,.inspire-nav-more):hover {background:#f8f3f6 !important;color:#503347 !important;}
+.im6-app .im6-nav .inspire-nav-link.active {background:#f4e9ef !important;color:#62334e !important;font-weight:750 !important;}
+.im6-app .im6-nav .inspire-nav-symbol {
+ display:grid !important; place-items:center; width:19px !important; height:19px !important;
+ flex:0 0 19px !important; margin:0 !important;color:inherit !important;
+}
+.im6-app .im6-nav .inspire-nav-text {
+ display:block !important; width:auto !important; flex:1; text-align:left !important;
+ font-size:13px !important; line-height:1.3 !important; font-weight:inherit !important;
+}
+.im6-app .im6-nav .inspire-nav-active-dot {display:none !important;}
+.im6-app .im6-nav .inspire-nav-secondary {
+ display:flex !important; flex-direction:column; gap:3px;
+ margin:15px 0 0 !important; padding:13px 0 0 !important; border-top:1px solid var(--im6-edge);
+}
+.im6-app .im6-nav .inspire-nav-more svg:last-child {margin-left:auto; flex-shrink:0;}
+.im6-app .im6-nav .inspire-nav-extra {display:flex; flex-direction:column; gap:2px; padding:3px 0 7px 12px !important;}
+.im6-app .im6-nav .inspire-nav-extra .inspire-nav-link {min-height:37px !important;font-size:12px !important;padding:8px 10px !important;}
+.im6-app .im6-nav.im3-nav-collapsed .inspire-nav-text,
+.im6-app .im6-nav.im3-nav-collapsed .inspire-nav-secondary {display:initial !important;}
+.im6-app .im6-nav .inspire-nav-kicker {display:none !important;}
+.im6-sidebar-footer {border-top:1px solid var(--im6-edge); padding:12px 14px;}
+.im6-sidebar-footer button {
+ display:flex;align-items:center;gap:12px;width:100%;min-height:40px;border:0;
+ background:transparent;color:#766976;padding:9px 12px;border-radius:8px;
+ font-size:12px;cursor:pointer;text-align:left;
+}
+.im6-sidebar-footer button:hover {background:#f8f3f6;color:#65364d;}
+.im6-sidebar-footer button:disabled {opacity:.6;cursor:wait;}
+.im6-stage {min-width:0;max-width:100%;display:flex;flex-direction:column;}
+.im6-topbar {
+ height:65px;min-height:65px;display:flex;align-items:center;justify-content:space-between;
+ gap:16px;padding:0 clamp(18px,2.5vw,38px);background:#fff;border-bottom:1px solid var(--im6-edge);
+ position:sticky;top:0;z-index:20;
+}
+.im6-topbar-left,.im6-topbar-right {display:flex;align-items:center;gap:15px;}
+.im6-location {display:flex;align-items:center;gap:11px;font-size:12px;color:#a397a0;}
+.im6-location strong {color:#4c3445;font-weight:650;}
+.im6-notification-link {
+ display:grid;place-items:center;height:36px;width:36px;color:#6e5b69;
+ background:#fff;border:1px solid #ede6ea;border-radius:9px;
+}
+.im6-notification-link:hover {background:#f8f3f6;}
+.im6-hamburger,.im6-mobile-close {display:none;}
+.im6-page {min-width:0;width:100%;padding:0 clamp(16px,2.5vw,38px) 50px;}
+.im6-mobile-page-heading {display:none;}
+
+/* Important: old page-specific navigation and hero chrome are removed
+   structurally by the shared shell. The child page functionality stays mounted. */
+.im6-page :is(
+ .im-sidebar,.jm-sidebar,.imc-sidebar,.pl-sidebar,.am-sidebar,.ir-sidebar,
+ .interviews-sidebar,.offers-sidebar,.ops-sidebar,.hm-sidebar,.im-home-sidebar,
+ .tm-sidebar,.ex-sidebar,.cp-sidebar,.jd-sidebar
+) {display:none !important;}
+.im6-page :is(
+ .im-mobile-top,.im-mobile-menu,.jm-mobile-top,.jm-mobile-menu,
+ .imc-mobile-top,.imc-mobile-menu,.pl-mobile-top,.pl-mobile-menu,
+ .ir-mobile-nav,.im-home-mobile-top
+) {display:none !important;}
+.im6-page :is(
+ .im-shell,.jm-shell,.imc-shell,.pl-shell,.am-shell,.ir-layout,
+ .interviews-shell,.offers-workspace,.ops-layout,.hm-shell,.im-home-shell,
+ .tm-shell,.ex-shell,.cp-shell,.jd-shell
+) {
+ display:block !important;grid-template-columns:minmax(0,1fr) !important;
+ min-width:0 !important;width:100% !important;max-width:none !important;min-height:0 !important;
+ background:transparent !important;
+}
+.im6-page :is(
+ .im-content,.jm-content,.imc-content,.pl-content,.am-content,.ir-workspace,
+ .interviews-content,.offers-content,.ops-main,.hm-content,.im-home-content,
+ .tm-content,.ex-content,.cp-content,.jd-content
+) {
+ min-width:0 !important;max-width:none !important;width:100% !important;
+ margin:0 !important;padding:26px 0 32px !important;background:transparent !important;
+}
+.im6-page .ops-topbar {display:none !important;}
+.im6-page :is(.im-dashboard,.jm-root,.imc-root,.pl-root,.am-root,.ir-root,.ops-page) {
+ background:transparent !important;min-height:0 !important;padding:0 !important;
+ max-width:none !important;width:100% !important;
+}
+.im6-page :is(.im-content,.jm-content,.imc-content,.pl-content,.interviews-content,.offers-content) > header {
+ margin-bottom:22px !important;
+}
+.im6-page :is(.im-content,.jm-content,.imc-content,.pl-content,.interviews-content,.offers-content) h1 {
+ font-size:25px !important;color:#382a37 !important;line-height:1.25 !important;
+ font-weight:700 !important;letter-spacing:-.035em !important;
+}
+.im6-page :is(.im-content,.jm-content,.imc-content,.pl-content,.interviews-content,.offers-content) h2 {
+ font-size:17px !important;font-weight:650 !important;color:#40333e !important;
+}
+.im6-page :is(.jm-panel,.jm-metric,.jm-job-card,.imc-panel,.pl-panel,.pl-column,.ir-panel,.ir-kpi,
+ .ops-panel,.ops-metric,.interviews-content>section,.offers-content>section) {
+ background:#fff !important;border:1px solid #ebe5e9 !important;
+ border-radius:11px !important;box-shadow:none !important;
+}
+.im6-page :is(input,select,textarea) {accent-color:#65364d;}
+.im6-page :is(input,select,textarea):focus-visible {outline-color:#a47b91 !important;}
+.im6-page :is(.im-kpis,.jm-stats,.imc-stats,.pl-metrics,.ir-kpis,.im-charts) {gap:12px !important;}
+.im6-page .ops-hero {display:none !important;}
+.im6-page :is(.ops-page-intro,.im5-offers-heading,.im5-interviews-heading) {margin-top:0 !important;}
+/* Keep full width for long tables; let the table scroll rather than break the shell. */
+.im6-page :is(table,.ir-workspace table) {max-width:100%;}
+.im6-page :is(.ir-panel,.jm-panel,.imc-panel,.ops-panel) {overflow-x:auto;}
+@media(max-width:900px) {
+ .im6-app {display:block;}
+ .im6-sidebar {
+   position:fixed;left:0;top:0;bottom:0;width:min(285px,85vw);
+   transform:translateX(-110%);transition:transform .2s ease;
+   box-shadow:8px 0 30px rgba(20,10,19,.1);
+ }
+ .im6-sidebar.im6-sidebar-open {transform:translateX(0);}
+ .im6-scrim {position:fixed;inset:0;border:0;background:rgba(36,24,34,.48);z-index:29;cursor:pointer;}
+ .im6-hamburger,.im6-mobile-close {display:grid;place-items:center;background:#fff;border:1px solid #e9e0e6;border-radius:8px;width:35px;height:35px;color:#61435a;cursor:pointer;}
+ .im6-mobile-close {font-size:22px;}
+ .im6-topbar {padding:0 17px;}
+ .im6-page {padding:0 17px 35px;}
+}
+@media(max-width:560px) {
+ .im6-page {padding:0 12px 28px;}
+ .im6-topbar {height:58px;min-height:58px;padding:0 12px;}
+ .im6-location {font-size:11px;gap:6px;}
+ .im6-page :is(.im-content,.jm-content,.imc-content,.pl-content,.interviews-content,.offers-content,.ops-main,.ir-workspace) {padding:18px 0 24px !important;}
+}
+@media(prefers-reduced-motion:reduce) { .im6-sidebar {transition:none;} }
