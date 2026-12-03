@@ -915,6 +915,42 @@ export default function DashboardPage() {
               </aside>
             </section>
 
+            <section className="im7-openings" aria-labelledby="im7-openings-title">
+              <div className="im7-openings-head">
+                <div>
+                  <span className="im7-eyebrow">YOUR HIRING DESK</span>
+                  <h2 id="im7-openings-title">Recently added jobs</h2>
+                  <p>Pick up where you left off.</p>
+                </div>
+                <Link href="/app/jobs" className="im7-view-all">See all jobs <span aria-hidden="true">→</span></Link>
+              </div>
+              {loading ? (
+                <div className="im7-list-empty">Loading job openings…</div>
+              ) : jobs.length === 0 ? (
+                <div className="im7-list-empty">
+                  <strong>No jobs yet</strong>
+                  <span>Create your first requisition to start hiring.</span>
+                  <Link href="/app/jobs">Manage jobs →</Link>
+                </div>
+              ) : (
+                <div className="im7-job-list">
+                  {jobs.slice(0, 4).map((job) => (
+                    <Link href={`/app/jobs/${encodeURIComponent(job.id)}`} key={job.id} className="im7-job-row">
+                      <span className="im7-job-avatar" aria-hidden="true">{String(job.title || "J").slice(0, 1).toUpperCase()}</span>
+                      <span className="im7-job-name">
+                        <strong>{job.title || "Untitled job"}</strong>
+                        <small>{[job.department, job.location, job.employment_type].filter(Boolean).join(" · ") || "Recruitment opening"}</small>
+                      </span>
+                      <span className={`im7-job-status ${String(job.status || "").toLowerCase() === "closed" ? "im7-job-closed" : ""}`}>
+                        <span aria-hidden="true" />{job.status || "Open"}
+                      </span>
+                      <span className="im7-job-arrow" aria-hidden="true">↗</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </section>
+
             {/* RECRUITMENT INTELLIGENCE */}
 
             <div
