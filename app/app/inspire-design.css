@@ -1,0 +1,213 @@
+/*
+ * Inspire Match — Unified Product Design System v1
+ * Scope: authenticated /app workspace only. Preserves permissions, forms and data.
+ * Purpose: a single modern light design system, not legacy page-by-page theme patches.
+ */
+.im6-app {
+  --ui-surface: #fff;
+  --ui-canvas: #f9f9f8;
+  --ui-subtle: #f6f5f5;
+  --ui-text: #29282d;
+  --ui-secondary: #77717a;
+  --ui-border: #eae7e9;
+  --ui-accent: #64435a;
+  --ui-accent-hover: #4d3446;
+  --ui-accent-tint: #f5eef3;
+  --ui-focus: #ae809b;
+  --ui-radius: 12px;
+  --ui-control-radius: 9px;
+  --ui-shadow: none;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  font: 400 14px/1.55 var(--font-workspace), Inter, Arial, sans-serif;
+}
+.im6-app :is(button,input,select,textarea,table) {
+  font-family: var(--font-workspace),Inter,Arial,sans-serif !important;
+}
+.im6-page { min-width: 0; }
+.im6-page > :is(main,div,section,article) { width:100%; min-width:0; max-width:none; }
+
+/* Remove duplicated legacy app chrome so each module uses the real shared shell. */
+.im6-page :is(
+ .im-contracts-side,.im-crm-side,.im-on-side,.im-prop-aside,.im-pv-aside,
+ .im-int-side,.fin-side,.aa-sidebar,.wa-sidebar,.bi-side,.ce-side,.ch-side,
+ .cp-side,.di-side,.er-side,.fb-side,.ho-side,.pb-sidebar,.qc-side,.rp-side,
+ .rw-side,.sla-sidebar,.im-debrief-side,.ik-side,.rt-shell > aside,
+ .im-home-sidebar,.cp-sidebar,.ex-sidebar,.tm-sidebar,.jd-sidebar,
+ .ic-sidebar,.nc-sidebar,.ac-sidebar,.hm-sidebar,.offers-sidebar,.ir-sidebar
+) {display:none !important;}
+.im6-page :is(.rt-shell,.im-debrief-shell,.ik-shell) > aside {display:none !important;}
+.im6-page :is(
+ .im-contracts-shell,.im-crm-shell,.im-on-shell,.im-prop-shell,.im-pv-shell,
+ .im-int-shell,.fin-shell,.aa-shell,.wa-shell,.bi-layout,.ce-layout,
+ .ch-layout,.cp-shell,.di-layout,.er-shell,.fb-layout,.ho-layout,
+ .pb-shell,.qc-layout,.rp-shell,.rw-layout,.sla-layout,
+ .rt-shell,.im-debrief-shell,.ik-shell,
+ .ic-shell,.nc-layout,.ac-layout,.hm-layout,.jd-shell,
+ .im-shell,.jm-shell,.imc-shell,.pl-shell,.am-shell,.ir-layout,
+ .interviews-shell,.offers-workspace,.ops-layout,.tm-shell
+) {
+  display:block !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  width:100% !important;max-width:none !important;min-width:0 !important;
+  min-height:0 !important;margin:0 !important;padding:0 !important;
+  background:transparent !important;
+}
+.im6-page :is(
+ .im-contracts-main,.im-crm-main,.im-on-main,.im-prop-main,.im-pv-main,
+ .im-int-main,.fin-main,.aa-main,.wa-main,.bi-main,.ce-main,
+ .ch-main,.cp-main,.di-main,.er-main,.fb-main,.ho-content,
+ .pb-main,.qc-main,.rp-main,.rw-main,.sla-content,
+ .im-debrief-main,.ik-main,.rt-shell > div,
+ .ic-content,.ic-main,.nc-content,.ac-main,.hm-main,.jd-main,.jd-workspace,
+ .cp-workspace,.ex-workspace,.ir-workspace,.ops-main,.today-main
+) {
+  min-width:0 !important;width:100% !important;max-width:none !important;
+  min-height:0 !important;margin:0 !important;
+  padding:22px 0 32px !important;
+  background:transparent !important;
+}
+.im6-page .rt-shell > div {width:100% !important;min-width:0 !important;}
+.im6-page :is(
+ .im-contracts,.im-crm,.im-on,.im-prop,.im-pv,.im-int,.fin-page,
+ .aa-page,.wa-page,.bi-page,.ce-page,.ch-page,.cp-page,.di-page,
+ .er-page,.fb-page,.ho-page,.pb-page,.qc-page,.rp-page,.rw-page,
+ .sla-page,.im-debrief,.ik,.ops-page,.ic-page,.nc-page,.ac-shell,
+ .ask-page,.im-home-root,.jd-root,.jm-root,.imc-root,.pl-root,.am-root
+) {background:transparent !important;color:var(--ui-text) !important;min-height:0 !important;max-width:none !important;min-width:0 !important;}
+/* Hide secondary legacy page headers that duplicate the global top bar, not work-specific controls. */
+.im6-page :is(.im-workspace-account,.jd-workspace-topbar,.ops-topbar) {display:none !important;}
+.im6-page :is(.cp-mobile-navigation,.ex-mobile-navigation,.ir-mobile-nav,.im-home-mobile-nav,.im-mobile-menu,.im-mobile-top) {display:none !important;}
+/* Preserve right-side functional filters, exports and controls on module page headers. */
+.im6-page :is(
+ .im-contracts-inner,.im-crm-inner,.im-on-inner,.im-prop-inner,.im-pv-inner,
+ .im-int-inner,.fin-inner,.ops-inner
+) {max-width:none !important;width:100% !important;min-width:0 !important;margin:0 !important;}
+
+/* A restrained typographic hierarchy across all legacy modules. */
+.im6-page :is(h1,h2,h3,h4) {font-family:var(--font-workspace),Inter,Arial,sans-serif !important;letter-spacing:-.025em !important;}
+.im6-page h1 {font-size:clamp(23px,2.4vw,29px) !important;line-height:1.22 !important;font-weight:730 !important;color:#26242a !important;}
+.im6-page h2 {font-size:18px !important;line-height:1.35 !important;font-weight:690 !important;color:#312d33 !important;}
+.im6-page h3 {font-size:15px !important;line-height:1.4 !important;font-weight:650 !important;color:#39343a !important;}
+.im6-page h4 {font-size:14px !important;line-height:1.4 !important;font-weight:650 !important;}
+.im6-page :is(p,small,li) {line-height:1.6;}
+.im6-page :is(.im-contracts-main,.im-crm-main,.im-on-main,.im-prop-main,.im-pv-main,
+ .fin-main,.aa-main,.wa-main,.bi-main,.ce-main,.ch-main,.cp-main,.di-main,
+ .er-main,.fb-main,.ho-content,.pb-main,.qc-main,.rp-main,.rw-main,.sla-content,
+ .im-debrief-main,.ik-main,.nc-content,.ac-main) > :is(header,h1) {margin-top:0 !important;}
+.im6-page :is(.im-top,.jm-header,.imc-header,.pl-header,.ops-page-intro,
+ .im5-offers-heading,.im5-interviews-heading,.ir-header,.ik-head,.im-debrief-top,
+ .im-crm-top,.im-contracts-top) {margin-top:0 !important;margin-bottom:23px !important;}
+
+/* Unified panels. Explicit module classes avoid changing semantic alerts or status badges. */
+.im6-page :is(
+ .jm-panel,.jm-metric,.jm-job-card,.imc-panel,.imc-stat,.pl-panel,
+ .pl-column,.am-card,.ir-panel,.ir-kpi,.ops-panel,.ops-metric,
+ .aa-panel,.bi-panel,.ce-panel,.ch-panel,.cp-panel,.di-panel,
+ .er-panel,.fb-panel,.ho-panel,.ho-card,.pb-card,.qc-panel,
+ .rp-panel,.rw-panel,.im-contracts-card,.im-crm-card,.im-on-card,
+ .im-prop-card,.im-pv-card,.im6-content-card,.im5-offer-stat,
+ .im4-overview-main,.im4-work-panel,.im7-openings
+) {
+  background:var(--ui-surface) !important;
+  border:1px solid var(--ui-border) !important;
+  border-radius:var(--ui-radius) !important;
+  box-shadow:var(--ui-shadow) !important;
+}
+.im6-page :is(.jm-panel,.imc-panel,.ir-panel,.ops-panel,.aa-panel,
+ .bi-panel,.ce-panel,.ch-panel,.cp-panel,.di-panel,.er-panel,.fb-panel,
+ .ho-panel,.pb-card,.qc-panel,.rp-panel,.rw-panel,.im-contracts-card,
+ .im-crm-card,.im-on-card,.im-prop-card,.im-pv-card) {padding:20px !important;}
+.im6-page :is(.jm-metric,.imc-stat,.pl-metric,.ir-kpi,.ops-metric,.im5-offer-stat) {padding:16px !important;}
+.im6-page :is(.jm-metric,.imc-stat,.pl-metric,.ir-kpi,.ops-metric,.im5-offer-stat) strong {
+ color:var(--ui-text) !important;
+}
+
+/* Consistent table geometry, restrained separators and horizontal scroll on narrow viewports. */
+.im6-page table {border-collapse:separate;border-spacing:0;width:100%;color:var(--ui-text);font-size:12px;}
+.im6-page table thead th {
+  background:#f8f7f7 !important;color:#777178 !important;text-align:left;
+  font-size:11px !important;font-weight:700 !important;letter-spacing:.015em;
+  border-bottom:1px solid #eae7e9 !important;
+}
+.im6-page table :is(th,td) {padding:12px 14px !important;vertical-align:middle;}
+.im6-page table tbody tr:not(:last-child) td {border-bottom:1px solid #f1eeef !important;}
+.im6-page table tbody tr:hover {background-color:#fbfafb;}
+.im6-page :is(.jm-panel,.imc-panel,.ir-panel,.ops-panel,.im-contracts-card,
+ .im-crm-card,.im-on-card,.im-prop-card,.im-pv-card,.aa-panel,.di-panel) {overflow-x:auto;}
+
+/* Inputs and forms — consistent 42px controls, aligned labels, accessible focus. */
+.im6-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+ select,textarea) {
+  max-width:100%;border:1px solid #ded9de !important;
+  border-radius:9px !important;background:#fff !important;
+  color:#39333a !important;font-size:13px !important;
+  box-shadow:none !important;
+}
+.im6-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),select) {
+  min-height:40px;
+}
+.im6-page :is(input,select,textarea)::placeholder {color:#a4a0a4 !important;opacity:1;}
+.im6-page :is(input,select,textarea):focus-visible {
+  outline:2px solid var(--ui-focus) !important;outline-offset:1px !important;
+  border-color:#ad809a !important;
+}
+.im6-page :is(input[type="checkbox"],input[type="radio"]) {accent-color:#75465f !important;}
+.im6-page label {font-size:12px;line-height:1.5;font-weight:550;color:#615860;}
+.im6-page :is(input,textarea,select,button,a) {transition-property:background-color,border-color,color,box-shadow;transition-duration:.13s;}
+.im6-page button {max-width:100%;font-size:12px;font-weight:650;cursor:pointer;}
+.im6-page button:disabled {cursor:not-allowed;opacity:.65;}
+.im6-page :is(button,a):focus-visible {outline:2px solid #ad809a !important;outline-offset:2px;}
+
+/* High-signal primary CTAs. Only explicit primary-action selectors, never alerts or destructive actions. */
+.im6-page :is(.jm-primary,.imc-primary,.pl-primary,.am-primary,
+ .im5-create-offer,.im5-interview-action,.ops-page-action,
+ .im6-primary-action) {
+ min-height:40px !important;padding:10px 15px !important;
+ border:1px solid #64435a !important;border-radius:9px !important;
+ color:#fff !important;background:#64435a !important;box-shadow:none !important;
+ font:650 12px var(--font-workspace),sans-serif !important;
+ text-decoration:none !important;
+}
+.im6-page :is(.jm-primary,.imc-primary,.pl-primary,.am-primary,.im5-create-offer,
+ .im5-interview-action,.ops-page-action,.im6-primary-action):hover {background:#4d3446 !important;}
+.im6-page :is(.jm-secondary,.imc-secondary,.pl-secondary,.am-secondary) {
+ min-height:40px !important;border:1px solid #e6e1e5 !important;
+ background:#fff !important;color:#5b4e59 !important;border-radius:9px !important;
+ box-shadow:none !important;
+}
+.im6-page :is(.jm-secondary,.imc-secondary,.pl-secondary,.am-secondary):hover {background:#f7f5f6 !important;}
+/* Do not recolor danger/success states; they communicate real status. */
+.im6-page :is([role="alert"],[role="status"]) {max-width:100%;}
+
+/* Page utility links + summary headings */
+.im6-page :is(.ir-breadcrumb,.cp-breadcrumb,.jd-breadcrumb,.ops-breadcrumb) {font-size:11px;color:#8c858b !important;}
+.im6-page :is(.ir-breadcrumb,.cp-breadcrumb,.jd-breadcrumb,.ops-breadcrumb) strong {color:#55414e !important;}
+.im6-page :is(.im4-section-heading,.im7-openings-head) {margin-bottom:17px;}
+.im6-page :is(.im4-stat,.im7-job-row,.im4-action-list>a) {transition:background-color .13s;}
+/* Responsive: no clipped columns and no full-screen fixed-height modules. */
+@media(max-width:1000px) {
+ .im6-page :is(.im-contracts-shell,.im-crm-shell,.im-on-shell,.im-prop-shell,
+ .im-pv-shell,.im-int-shell,.fin-shell,.aa-shell,.wa-shell,.bi-layout,
+ .ce-layout,.ch-layout,.cp-shell,.di-layout,.er-shell,.fb-layout,
+ .ho-layout,.pb-shell,.qc-layout,.rp-shell,.rw-layout,.sla-layout,
+ .rt-shell,.im-debrief-shell,.ik-shell) {display:block !important;}
+}
+@media(max-width:600px) {
+ .im6-page :is(.im-contracts-main,.im-crm-main,.im-on-main,.im-prop-main,
+ .im-pv-main,.im-int-main,.fin-main,.aa-main,.wa-main,.bi-main,
+ .ce-main,.ch-main,.cp-main,.di-main,.er-main,.fb-main,.ho-content,
+ .pb-main,.qc-main,.rp-main,.rw-main,.sla-content,.im-debrief-main,.ik-main,
+ .ic-content,.nc-content,.ac-main,.hm-main,.jd-main,.jd-workspace,
+ .cp-workspace,.ex-workspace) {padding:16px 0 25px !important;}
+ .im6-page :is(.jm-panel,.imc-panel,.ir-panel,.ops-panel,.aa-panel,
+ .bi-panel,.ce-panel,.ch-panel,.cp-panel,.di-panel,.er-panel,.fb-panel,
+ .ho-panel,.pb-card,.qc-panel,.rp-panel,.rw-panel,.im-contracts-card,
+ .im-crm-card,.im-on-card,.im-prop-card,.im-pv-card) {padding:14px !important;}
+ .im6-page table :is(th,td) {padding:10px 9px !important;}
+ .im6-page h1 {font-size:23px !important;}
+ .im6-page h2 {font-size:17px !important;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .im6-page :is(input,textarea,select,button,a) {transition:none !important;}
+}
