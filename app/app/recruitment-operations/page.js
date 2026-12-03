@@ -293,22 +293,14 @@ export default function RecruitmentOperationsPage() {
           </div>
 
           <div className="ops-inner">
-            <section className="ops-hero">
+            <header className="ops-page-intro">
               <div>
-                <div className="ops-kicker">YOUR RECRUITMENT COMMAND CENTER</div>
+                <span className="ops-page-eyebrow">RECRUITMENT WORKSPACE</span>
                 <h1>Recruitment Operations</h1>
-                <p>Manage the entire hiring journey from one connected workspace. Organize requisitions, move talent forward, coordinate interviews, and keep every decision on track.</p>
-                <Link className="ops-hero-cta" href="/app/jobs">Explore Open Jobs <span aria-hidden="true">→</span></Link>
+                <p>Tasks, workload and hiring progress in one place.</p>
               </div>
-              <div className="ops-hero-side">
-                <div className="ops-hero-side-label">CONNECTED WORKSPACE</div>
-                <strong>{String(operations.length).padStart(2, "0")}</strong>
-                <p>Recruitment modules, one streamlined hiring journey.</p>
-                <div className="ops-hero-dots" aria-hidden="true">
-                  {operations.map((item) => <span key={item.number} />)}
-                </div>
-              </div>
-            </section>
+              <Link className="ops-page-action" href="/app/recruitment-operations/tasks">Manage tasks <span aria-hidden="true">→</span></Link>
+            </header>
 
             <section aria-label="Live recruitment task overview">
               <div className="ops-section-head"><div><div className="ops-section-eyebrow">LIVE TASK INTELLIGENCE</div><h2>Team operations overview</h2><p>Real-time recruitment task progress from your accessible workspace.</p></div><Link className="ops-section-count" href="/app/recruitment-operations/tasks">Manage Tasks →</Link></div>

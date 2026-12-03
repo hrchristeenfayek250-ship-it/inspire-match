@@ -1,0 +1,407 @@
+/*
+ * Inspire Match — Unified Product Design System v1
+ * Scope: authenticated /app workspace only. Preserves permissions, forms and data.
+ * Purpose: a single modern light design system, not legacy page-by-page theme patches.
+ */
+.im6-app {
+  --ui-surface: #fff;
+  --ui-canvas: #f9f9f8;
+  --ui-subtle: #f6f5f5;
+  --ui-text: #29282d;
+  --ui-secondary: #77717a;
+  --ui-border: #eae7e9;
+  --ui-accent: #64435a;
+  --ui-accent-hover: #4d3446;
+  --ui-accent-tint: #f5eef3;
+  --ui-focus: #ae809b;
+  --ui-radius: 12px;
+  --ui-control-radius: 9px;
+  --ui-shadow: none;
+  background: var(--ui-canvas);
+  color: var(--ui-text);
+  font: 400 14px/1.55 var(--font-workspace), Inter, Arial, sans-serif;
+}
+.im6-app :is(button,input,select,textarea,table) {
+  font-family: var(--font-workspace),Inter,Arial,sans-serif !important;
+}
+.im6-page { min-width: 0; }
+.im6-page > :is(main,div,section,article) { width:100%; min-width:0; max-width:none; }
+
+/* Remove duplicated legacy app chrome so each module uses the real shared shell. */
+.im6-page :is(
+ .im-contracts-side,.im-crm-side,.im-on-side,.im-prop-aside,.im-pv-aside,
+ .im-int-side,.fin-side,.aa-sidebar,.wa-sidebar,.bi-side,.ce-side,.ch-side,
+ .cp-side,.di-side,.er-side,.fb-side,.ho-side,.pb-sidebar,.qc-side,.rp-side,
+ .rw-side,.sla-sidebar,.im-debrief-side,.ik-side,.rt-shell > aside,
+ .im-home-sidebar,.cp-sidebar,.ex-sidebar,.tm-sidebar,.jd-sidebar,
+ .ic-sidebar,.nc-sidebar,.ac-sidebar,.hm-sidebar,.offers-sidebar,.ir-sidebar
+) {display:none !important;}
+.im6-page :is(.rt-shell,.im-debrief-shell,.ik-shell) > aside {display:none !important;}
+.im6-page :is(
+ .im-contracts-shell,.im-crm-shell,.im-on-shell,.im-prop-shell,.im-pv-shell,
+ .im-int-shell,.fin-shell,.aa-shell,.wa-shell,.bi-layout,.ce-layout,
+ .ch-layout,.cp-shell,.di-layout,.er-shell,.fb-layout,.ho-layout,
+ .pb-shell,.qc-layout,.rp-shell,.rw-layout,.sla-layout,
+ .rt-shell,.im-debrief-shell,.ik-shell,
+ .ic-shell,.nc-layout,.ac-layout,.hm-layout,.jd-shell,
+ .im-shell,.jm-shell,.imc-shell,.pl-shell,.am-shell,.ir-layout,
+ .interviews-shell,.offers-workspace,.ops-layout,.tm-shell
+) {
+  display:block !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  width:100% !important;max-width:none !important;min-width:0 !important;
+  min-height:0 !important;margin:0 !important;padding:0 !important;
+  background:transparent !important;
+}
+.im6-page :is(
+ .im-contracts-main,.im-crm-main,.im-on-main,.im-prop-main,.im-pv-main,
+ .im-int-main,.fin-main,.aa-main,.wa-main,.bi-main,.ce-main,
+ .ch-main,.cp-main,.di-main,.er-main,.fb-main,.ho-content,
+ .pb-main,.qc-main,.rp-main,.rw-main,.sla-content,
+ .im-debrief-main,.ik-main,.rt-shell > div,
+ .ic-content,.ic-main,.nc-content,.ac-main,.hm-main,.jd-main,.jd-workspace,
+ .cp-workspace,.ex-workspace,.ir-workspace,.ops-main,.today-main
+) {
+  min-width:0 !important;width:100% !important;max-width:none !important;
+  min-height:0 !important;margin:0 !important;
+  padding:22px 0 32px !important;
+  background:transparent !important;
+}
+.im6-page .rt-shell > div {width:100% !important;min-width:0 !important;}
+.im6-page :is(
+ .im-contracts,.im-crm,.im-on,.im-prop,.im-pv,.im-int,.fin-page,
+ .aa-page,.wa-page,.bi-page,.ce-page,.ch-page,.cp-page,.di-page,
+ .er-page,.fb-page,.ho-page,.pb-page,.qc-page,.rp-page,.rw-page,
+ .sla-page,.im-debrief,.ik,.ops-page,.ic-page,.nc-page,.ac-shell,
+ .ask-page,.im-home-root,.jd-root,.jm-root,.imc-root,.pl-root,.am-root
+) {background:transparent !important;color:var(--ui-text) !important;min-height:0 !important;max-width:none !important;min-width:0 !important;}
+/* Hide secondary legacy page headers that duplicate the global top bar, not work-specific controls. */
+.im6-page :is(.im-workspace-account,.jd-workspace-topbar,.ops-topbar) {display:none !important;}
+.im6-page :is(.cp-mobile-navigation,.ex-mobile-navigation,.ir-mobile-nav,.im-home-mobile-nav,.im-mobile-menu,.im-mobile-top) {display:none !important;}
+/* Preserve right-side functional filters, exports and controls on module page headers. */
+.im6-page :is(
+ .im-contracts-inner,.im-crm-inner,.im-on-inner,.im-prop-inner,.im-pv-inner,
+ .im-int-inner,.fin-inner,.ops-inner
+) {max-width:none !important;width:100% !important;min-width:0 !important;margin:0 !important;}
+
+/* A restrained typographic hierarchy across all legacy modules. */
+.im6-page :is(h1,h2,h3,h4) {font-family:var(--font-workspace),Inter,Arial,sans-serif !important;letter-spacing:-.025em !important;}
+.im6-page h1 {font-size:clamp(23px,2.4vw,29px) !important;line-height:1.22 !important;font-weight:730 !important;color:#26242a !important;}
+.im6-page h2 {font-size:18px !important;line-height:1.35 !important;font-weight:690 !important;color:#312d33 !important;}
+.im6-page h3 {font-size:15px !important;line-height:1.4 !important;font-weight:650 !important;color:#39343a !important;}
+.im6-page h4 {font-size:14px !important;line-height:1.4 !important;font-weight:650 !important;}
+.im6-page :is(p,small,li) {line-height:1.6;}
+.im6-page :is(.im-contracts-main,.im-crm-main,.im-on-main,.im-prop-main,.im-pv-main,
+ .fin-main,.aa-main,.wa-main,.bi-main,.ce-main,.ch-main,.cp-main,.di-main,
+ .er-main,.fb-main,.ho-content,.pb-main,.qc-main,.rp-main,.rw-main,.sla-content,
+ .im-debrief-main,.ik-main,.nc-content,.ac-main) > :is(header,h1) {margin-top:0 !important;}
+.im6-page :is(.im-top,.jm-header,.imc-header,.pl-header,.ops-page-intro,
+ .im5-offers-heading,.im5-interviews-heading,.ir-header,.ik-head,.im-debrief-top,
+ .im-crm-top,.im-contracts-top) {margin-top:0 !important;margin-bottom:23px !important;}
+
+/* Unified panels. Explicit module classes avoid changing semantic alerts or status badges. */
+.im6-page :is(
+ .jm-panel,.jm-metric,.jm-job-card,.imc-panel,.imc-stat,.pl-panel,
+ .pl-column,.am-card,.ir-panel,.ir-kpi,.ops-panel,.ops-metric,
+ .aa-panel,.bi-panel,.ce-panel,.ch-panel,.cp-panel,.di-panel,
+ .er-panel,.fb-panel,.ho-panel,.ho-card,.pb-card,.qc-panel,
+ .rp-panel,.rw-panel,.im-contracts-card,.im-crm-card,.im-on-card,
+ .im-prop-card,.im-pv-card,.im6-content-card,.im5-offer-stat,
+ .im4-overview-main,.im4-work-panel,.im7-openings
+) {
+  background:var(--ui-surface) !important;
+  border:1px solid var(--ui-border) !important;
+  border-radius:var(--ui-radius) !important;
+  box-shadow:var(--ui-shadow) !important;
+}
+.im6-page :is(.jm-panel,.imc-panel,.ir-panel,.ops-panel,.aa-panel,
+ .bi-panel,.ce-panel,.ch-panel,.cp-panel,.di-panel,.er-panel,.fb-panel,
+ .ho-panel,.pb-card,.qc-panel,.rp-panel,.rw-panel,.im-contracts-card,
+ .im-crm-card,.im-on-card,.im-prop-card,.im-pv-card) {padding:20px !important;}
+.im6-page :is(.jm-metric,.imc-stat,.pl-metric,.ir-kpi,.ops-metric,.im5-offer-stat) {padding:16px !important;}
+.im6-page :is(.jm-metric,.imc-stat,.pl-metric,.ir-kpi,.ops-metric,.im5-offer-stat) strong {
+ color:var(--ui-text) !important;
+}
+
+/* Consistent table geometry, restrained separators and horizontal scroll on narrow viewports. */
+.im6-page table {border-collapse:separate;border-spacing:0;width:100%;color:var(--ui-text);font-size:12px;}
+.im6-page table thead th {
+  background:#f8f7f7 !important;color:#777178 !important;text-align:left;
+  font-size:11px !important;font-weight:700 !important;letter-spacing:.015em;
+  border-bottom:1px solid #eae7e9 !important;
+}
+.im6-page table :is(th,td) {padding:12px 14px !important;vertical-align:middle;}
+.im6-page table tbody tr:not(:last-child) td {border-bottom:1px solid #f1eeef !important;}
+.im6-page table tbody tr:hover {background-color:#fbfafb;}
+.im6-page :is(.jm-panel,.imc-panel,.ir-panel,.ops-panel,.im-contracts-card,
+ .im-crm-card,.im-on-card,.im-prop-card,.im-pv-card,.aa-panel,.di-panel) {overflow-x:auto;}
+
+/* Inputs and forms — consistent 42px controls, aligned labels, accessible focus. */
+.im6-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+ select,textarea) {
+  max-width:100%;border:1px solid #ded9de !important;
+  border-radius:9px !important;background:#fff !important;
+  color:#39333a !important;font-size:13px !important;
+  box-shadow:none !important;
+}
+.im6-page :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),select) {
+  min-height:40px;
+}
+.im6-page :is(input,select,textarea)::placeholder {color:#a4a0a4 !important;opacity:1;}
+.im6-page :is(input,select,textarea):focus-visible {
+  outline:2px solid var(--ui-focus) !important;outline-offset:1px !important;
+  border-color:#ad809a !important;
+}
+.im6-page :is(input[type="checkbox"],input[type="radio"]) {accent-color:#75465f !important;}
+.im6-page label {font-size:12px;line-height:1.5;font-weight:550;color:#615860;}
+.im6-page :is(input,textarea,select,button,a) {transition-property:background-color,border-color,color,box-shadow;transition-duration:.13s;}
+.im6-page button {max-width:100%;font-size:12px;font-weight:650;cursor:pointer;}
+.im6-page button:disabled {cursor:not-allowed;opacity:.65;}
+.im6-page :is(button,a):focus-visible {outline:2px solid #ad809a !important;outline-offset:2px;}
+
+/* High-signal primary CTAs. Only explicit primary-action selectors, never alerts or destructive actions. */
+.im6-page :is(.jm-primary,.imc-primary,.pl-primary,.am-primary,
+ .im5-create-offer,.im5-interview-action,.ops-page-action,
+ .im6-primary-action) {
+ min-height:40px !important;padding:10px 15px !important;
+ border:1px solid #64435a !important;border-radius:9px !important;
+ color:#fff !important;background:#64435a !important;box-shadow:none !important;
+ font:650 12px var(--font-workspace),sans-serif !important;
+ text-decoration:none !important;
+}
+.im6-page :is(.jm-primary,.imc-primary,.pl-primary,.am-primary,.im5-create-offer,
+ .im5-interview-action,.ops-page-action,.im6-primary-action):hover {background:#4d3446 !important;}
+.im6-page :is(.jm-secondary,.imc-secondary,.pl-secondary,.am-secondary) {
+ min-height:40px !important;border:1px solid #e6e1e5 !important;
+ background:#fff !important;color:#5b4e59 !important;border-radius:9px !important;
+ box-shadow:none !important;
+}
+.im6-page :is(.jm-secondary,.imc-secondary,.pl-secondary,.am-secondary):hover {background:#f7f5f6 !important;}
+/* Do not recolor danger/success states; they communicate real status. */
+.im6-page :is([role="alert"],[role="status"]) {max-width:100%;}
+
+/* Page utility links + summary headings */
+.im6-page :is(.ir-breadcrumb,.cp-breadcrumb,.jd-breadcrumb,.ops-breadcrumb) {font-size:11px;color:#8c858b !important;}
+.im6-page :is(.ir-breadcrumb,.cp-breadcrumb,.jd-breadcrumb,.ops-breadcrumb) strong {color:#55414e !important;}
+.im6-page :is(.im4-section-heading,.im7-openings-head) {margin-bottom:17px;}
+.im6-page :is(.im4-stat,.im7-job-row,.im4-action-list>a) {transition:background-color .13s;}
+/* Responsive: no clipped columns and no full-screen fixed-height modules. */
+@media(max-width:1000px) {
+ .im6-page :is(.im-contracts-shell,.im-crm-shell,.im-on-shell,.im-prop-shell,
+ .im-pv-shell,.im-int-shell,.fin-shell,.aa-shell,.wa-shell,.bi-layout,
+ .ce-layout,.ch-layout,.cp-shell,.di-layout,.er-shell,.fb-layout,
+ .ho-layout,.pb-shell,.qc-layout,.rp-shell,.rw-layout,.sla-layout,
+ .rt-shell,.im-debrief-shell,.ik-shell) {display:block !important;}
+}
+@media(max-width:600px) {
+ .im6-page :is(.im-contracts-main,.im-crm-main,.im-on-main,.im-prop-main,
+ .im-pv-main,.im-int-main,.fin-main,.aa-main,.wa-main,.bi-main,
+ .ce-main,.ch-main,.cp-main,.di-main,.er-main,.fb-main,.ho-content,
+ .pb-main,.qc-main,.rp-main,.rw-main,.sla-content,.im-debrief-main,.ik-main,
+ .ic-content,.nc-content,.ac-main,.hm-main,.jd-main,.jd-workspace,
+ .cp-workspace,.ex-workspace) {padding:16px 0 25px !important;}
+ .im6-page :is(.jm-panel,.imc-panel,.ir-panel,.ops-panel,.aa-panel,
+ .bi-panel,.ce-panel,.ch-panel,.cp-panel,.di-panel,.er-panel,.fb-panel,
+ .ho-panel,.pb-card,.qc-panel,.rp-panel,.rw-panel,.im-contracts-card,
+ .im-crm-card,.im-on-card,.im-prop-card,.im-pv-card) {padding:14px !important;}
+ .im6-page table :is(th,td) {padding:10px 9px !important;}
+ .im6-page h1 {font-size:23px !important;}
+ .im6-page h2 {font-size:17px !important;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .im6-page :is(input,textarea,select,button,a) {transition:none !important;}
+}
+
+
+/* Primary hiring journeys — Jobs, Candidates, Pipeline, AI Matching */
+.im6-page :is(.jm-stats,.imc-stats,.tm-stats,.pl-metrics,.am-metrics) {
+ display:grid;gap:12px !important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)) !important;
+ margin-bottom:20px !important;
+}
+.im6-page :is(.jm-metric,.imc-stat,.tm-stat,.pl-metric,.am-metric) {
+ min-height:102px !important;background:#fff !important;
+ border:1px solid #ebe7e9 !important;border-radius:12px !important;
+ box-shadow:none !important;padding:16px !important;
+}
+.im6-page :is(.jm-metric,.imc-stat,.tm-stat,.pl-metric,.am-metric) :is(strong,.imc-stat-value) {
+ font-size:27px !important;color:#302b30 !important;letter-spacing:-.035em !important;font-weight:700 !important;
+}
+.im6-page :is(.jm-metric-icon,.imc-stat-icon,.tm-stat-icon,.pl-metric-icon,.am-metric-icon) {
+ background:#f5eff3 !important;color:#694b60 !important;
+ border-radius:9px !important;box-shadow:none !important;
+}
+.im6-page :is(.jm-filters,.imc-filter-grid,.pl-filters,.am-filters) {
+ background:#fff !important;border-radius:11px !important;gap:12px !important;
+}
+.im6-page :is(.jm-search,.jm-filter-select,.imc-input,.imc-select,.pl-search,.pl-select,.am-input) {
+ background:#fff !important;color:#3a343b !important;border-color:#ddd7dd !important;
+ border-radius:9px !important;min-height:40px !important;
+}
+.im6-page .jm-job-list {display:flex !important;flex-direction:column !important;gap:11px !important;}
+.im6-page .jm-job-card {padding:19px !important;border:1px solid #ebe7e9 !important;border-radius:12px !important;}
+.im6-page .jm-job-card:hover {border-color:#d8cbd4 !important;}
+.im6-page :is(.jm-job-heading,.imc-profile-name,.pl-candidate-name,.am-name) {
+ color:#29272c !important;font-weight:700 !important;letter-spacing:-.02em !important;
+}
+.im6-page :is(.jm-job-meta,.imc-meta,.pl-candidate-meta,.am-role) {color:#79717a !important;}
+.im6-page .imc-candidate-list {display:flex !important;flex-direction:column !important;gap:11px !important;}
+.im6-page .imc-candidate {border-radius:12px !important;border:1px solid #ebe7e9 !important;background:#fff !important;box-shadow:none !important;}
+.im6-page :is(.imc-avatar,.pl-avatar,.am-avatar,.tm-avatar) {
+ background:#f1e9ee !important;color:#69475d !important;border-radius:10px !important;
+}
+.im6-page :is(.imc-status,.imc-classification) {
+ border-radius:7px !important;font-size:11px !important;box-shadow:none !important;
+}
+.im6-page .pl-board-scroll {overflow-x:auto !important;max-width:100% !important;padding:0 0 12px !important;}
+.im6-page .pl-board {display:flex !important;align-items:start !important;gap:12px !important;min-width:max-content !important;}
+.im6-page .pl-column {width:285px !important;max-width:310px !important;min-width:265px !important;background:#f6f5f5 !important;border:1px solid #ebe8e9 !important;}
+.im6-page .pl-column-header {background:transparent !important;border-bottom:1px solid #ebe7e9 !important;}
+.im6-page .pl-candidate {background:#fff !important;border:1px solid #ebe7e9 !important;border-radius:10px !important;box-shadow:none !important;}
+.im6-page :is(.pl-candidate:hover,.am-candidate:hover) {box-shadow:0 3px 12px rgba(25,15,23,.035) !important;}
+.im6-page :is(.am-panel,.am-candidate,.am-result,.am-result-section) {
+ background:#fff !important;border:1px solid #ebe7e9 !important;border-radius:12px !important;
+ box-shadow:none !important;
+}
+.im6-page .am-panel {padding:19px !important;}
+.im6-page .am-candidate {padding:15px !important;}
+.im6-page :is(.am-bar-fill,.pl-progress-fill) {background:#795469 !important;}
+
+/* AI Shortlisting: remove marketing-like hero art, keep the real upload and scoring controls. */
+.im6-page .app {background:transparent !important;max-width:none !important;min-height:0 !important;width:100% !important;}
+.im6-page .im-home-content {background:transparent !important;padding:22px 0 32px !important;max-width:none !important;}
+.im6-page .im-workspace-topbar {
+ display:flex !important;align-items:center;gap:12px;flex-wrap:wrap;
+ background:transparent !important;box-shadow:none !important;
+ margin:0 0 18px !important;padding:0 !important;border:0 !important;
+}
+.im6-page .im-workspace-heading h2 {font-size:24px !important;color:#29272c !important;}
+.im6-page .im-workspace-heading .im-workspace-kicker {color:#8b7d87 !important;font-size:10px !important;}
+.im6-page .im-workspace-account {display:none !important;}
+.im6-page .im-premium-hero {
+ display:block !important;background:#fff !important;color:#2a272b !important;
+ padding:21px !important;border-radius:12px !important;
+ border:1px solid #ebe7e9 !important;box-shadow:none !important;margin-bottom:22px !important;
+}
+.im6-page .im-premium-hero h1 {font-size:20px !important;color:#29272c !important;margin:6px 0 !important;}
+.im6-page .im-premium-hero p {max-width:660px !important;color:#756d76 !important;font-size:13px !important;}
+.im6-page .im-hero-visual,.im6-page .im-hero-features {display:none !important;}
+.im6-page .im-hero-eyebrow {color:#977e90 !important;font-size:10px !important;}
+.im6-page .step {background:#fff !important;border:1px solid #ebe7e9 !important;border-radius:12px !important;box-shadow:none !important;padding:20px !important;margin-bottom:16px !important;}
+.im6-page .step-num {color:#714a62 !important;background:#f6eef3 !important;border-radius:8px !important;}
+.im6-page .step h2 {font-size:17px !important;}
+.im6-page .step .panel {background:#fff !important;border:1px solid #eee9ec !important;border-radius:11px !important;box-shadow:none !important;}
+.im6-page :is(.im-jd-tabs,.im-cv-layout,.im-jd-layout) {max-width:100% !important;}
+.im6-page :is(.im-jd-upload-area,.im-cv-upload-area) {border-radius:12px !important;border-color:#d9cbd4 !important;background:#fdfbfc !important;}
+.im6-page :is(.im-upload-button,.im-run-ai-button) {background:#64435a !important;color:#fff !important;border-radius:9px !important;box-shadow:none !important;}
+.im6-page :is(.im-upload-button,.im-run-ai-button):hover {background:#4d3446 !important;}
+
+/* Operations directory: no oversized dashboard-style promo elements */
+.im6-page .ops-grid {gap:12px !important;}
+.im6-page .ops-card {
+ background:#fff !important;border:1px solid #ebe7e9 !important;
+ border-radius:12px !important;box-shadow:none !important;min-height:0 !important;
+}
+.im6-page .ops-card:hover {box-shadow:0 3px 12px rgba(25,15,23,.035) !important;border-color:#d8cbd4 !important;}
+.im6-page .ops-card-icon {background:#f4edf1 !important;color:#604558 !important;border-radius:10px !important;}
+.im6-page .ops-card-label {color:#302930 !important;}
+.im6-page .ops-card-description {color:#817782 !important;}
+.im6-page .ops-card-action {color:#69445d !important;}
+.im6-page :is(.ops-sla-stat,.ops-monitor,.ops-sla-grid,.ops-bottom) {box-shadow:none !important;}
+/* Team, offer, interview pages match the same control and surface rhythm */
+.im6-page :is(.tm-panel,.tm-stat,.offers-content>section,.interviews-content>section) {
+ background:#fff !important;border:1px solid #ebe7e9 !important;border-radius:12px !important;box-shadow:none !important;
+}
+.im6-page :is(.tm-panel,.offers-content>section,.interviews-content>section) {padding:20px !important;}
+.im6-page :is(.tm-primary,.tm-secondary,.tm-input) {border-radius:9px !important;min-height:40px !important;box-shadow:none !important;}
+.im6-page .tm-primary {background:#64435a !important;color:#fff !important;border:1px solid #64435a !important;}
+.im6-page .tm-secondary {background:#fff !important;color:#64435a !important;border:1px solid #e5dce2 !important;}
+@media(max-width:700px){
+ .im6-page .pl-column {min-width:260px !important;width:270px !important;}
+ .im6-page .step {padding:14px !important;}
+ .im6-page .im-premium-hero {padding:16px !important;}
+ .im6-page .tm-panel {padding:15px !important;}
+}
+
+
+/* Compatibility tokens for legacy widgets not yet migrated to semantic tokens. */
+.im6-app {
+ --green:#64435a;--green-soft:#4d3446;--sage:#cab8c4;
+ --sage-tint:#f5eef3;--paper:#f9f9f8;--line:#eae7e9;--copper:#a88b9f;
+}
+/* Keep PDF / print reports usable after moving navigation to the shared app shell. */
+@media print {
+ .im6-app {display:block !important;min-height:0 !important;background:#fff !important;}
+ .im6-sidebar,.im6-topbar,.im6-scrim,.im6-mobile-page-heading {display:none !important;}
+ .im6-stage {display:block !important;width:100% !important;}
+ .im6-page {padding:0 !important;width:100% !important;max-width:none !important;}
+ .im6-page :is(.ir-workspace,.ir-screen,.ir-panel) {overflow:visible !important;}
+ .im6-page table {break-inside:auto;}
+ .im6-page table tr {break-inside:avoid;}
+}
+
+
+/* Candidate details, Hiring Manager, Offer approvals, Connect and analytics */
+.im6-page :is(.cp-kpis,.hm-stats,.ac-stats,.ic-metrics) {
+ display:grid !important;gap:12px !important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)) !important;
+ margin-bottom:20px !important;
+}
+.im6-page :is(.cp-kpi,.hm-stat,.ac-stat,.ic-metric) {
+ background:#fff !important;border:1px solid #ebe7e9 !important;
+ border-radius:12px !important;padding:16px !important;box-shadow:none !important;
+}
+.im6-page :is(.cp-kpi-value,.ac-stat-value,.hm-stat strong,.ic-large-count) {
+ color:#302b30 !important;font-size:26px !important;
+ font-weight:700 !important;letter-spacing:-.035em !important;
+}
+.im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) {
+ padding:0 !important;margin:0 0 22px !important;
+ background:transparent !important;border:0 !important;
+ border-radius:0 !important;box-shadow:none !important;
+ color:#29282d !important;
+}
+.im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) h1 {
+ color:#29282d !important;font-size:26px !important;font-weight:730 !important;
+}
+.im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) p {color:#807781 !important;font-size:13px !important;}
+.im6-page :is(.cp-panel,.hm-panel,.ac-panel,.ic-panel,.ic-preview,.hm-detail) {
+ background:#fff !important;border:1px solid #ebe7e9 !important;
+ border-radius:12px !important;box-shadow:none !important;
+}
+.im6-page :is(.cp-panel,.hm-panel,.ac-panel,.ic-panel) {padding:19px !important;}
+.im6-page :is(.ic-channel,.ic-job,.hm-row,.ac-decision) {
+ background:#fff !important;border:1px solid #ede9eb !important;
+ border-radius:10px !important;box-shadow:none !important;
+}
+.im6-page :is(.ic-primary,.hm-button:not(.hm-button-secondary),.ac-action-approve) {
+ background:#64435a !important;color:white !important;
+ border:1px solid #64435a !important;border-radius:9px !important;
+ box-shadow:none !important;min-height:40px !important;font-weight:650 !important;
+}
+.im6-page :is(.ic-secondary,.hm-button-secondary) {
+ background:#fff !important;color:#64435a !important;border:1px solid #e6dfe4 !important;
+ border-radius:9px !important;min-height:40px !important;box-shadow:none !important;
+}
+.im6-page :is(.ic-topbar,.ic-side-footer,.ac-hero-tag) {box-shadow:none !important;}
+.im6-page .ic-topbar {display:none !important;}
+.im6-page :is(.ic-panel-head,.hm-panel-head,.ac-panel-header) {gap:12px !important;}
+.im6-page .ic-tabs {background:#f6f4f5 !important;border-radius:9px !important;}
+.im6-page :is(.hm-tabs,.ic-tabs) button[aria-selected="true"] {
+ background:#fff !important;color:#624459 !important;border-color:#e5dce2 !important;
+}
+.im6-page :is(.ac-eyebrow,.ic-eyebrow,.hm-eyebrow) {color:#978495 !important;}
+.im6-page .ir-analytics {gap:12px !important;}
+.im6-page .ir-stage-fill {background:#816078 !important;}
+.im6-page :is(.ir-panel,.ir-kpi) {background:#fff !important;border-color:#ebe7e9 !important;}
+.im6-page .ir-export {background:#64435a !important;color:#fff !important;border-radius:9px !important;box-shadow:none !important;}
+.im6-page .ir-month {border:1px solid #e0dce0 !important;border-radius:9px !important;background:#fff !important;}
+/* Empty, muted and results states remain informative but visually quiet. */
+.im6-page :is(.hm-empty,.ac-empty,.ic-empty,.imc-empty,.jm-empty,.pl-empty,.am-empty) {
+ border-radius:11px !important;border-color:#eae5e8 !important;
+ background:#fbfafb !important;color:#817781 !important;box-shadow:none !important;
+}
+@media(max-width:700px) {
+ .im6-page :is(.cp-panel,.hm-panel,.ac-panel,.ic-panel) {padding:14px !important;}
+ .im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) h1 {font-size:23px !important;}
+}

@@ -434,67 +434,25 @@ async function handleSubmitForApproval(offer) {
         <main className="offers-content">
          
       
-        <div style={{ margin: "32px 0" }}>
-          <div
-            style={{
-              color: green,
-              fontSize: 13,
-              fontWeight: 800,
-              letterSpacing: 1,
-            }}
-          >
-            RECRUITMENT OPERATIONS
+        <header className="im5-offers-heading">
+          <div>
+            <span className="im5-page-eyebrow">HIRING WORKSPACE / OFFERS</span>
+            <h1>Employment Offers</h1>
+            <p>Prepare, review and manage offer decisions.</p>
           </div>
+          <button type="button" className="im5-create-offer" onClick={beginCreateOffer}>+ Create Offer</button>
+        </header>
 
-          <h1
-            style={{
-              fontSize: 34,
-              margin: "10px 0",
-            }}
-          >
-            Offer Management
-          </h1>
-
-          <p style={{ color: "#6b8275" }}>
-            Manage employment offers, approvals,
-            and hiring decisions in one place.
-          </p>
-        </div>
-
-      <div
-  style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-    gap: 20,
-    marginBottom: 28,
-    width: "100%",
-  }}
->
+        <div className="im5-offers-stats" aria-label="Offer overview">
           {[
             ["Total Offers", offers.length],
             ["Pending Approval", pending],
             ["Approved", approved],
             ["Accepted", accepted],
           ].map(([label, value]) => (
-            <div key={label} style={card}>
-              <div
-                style={{
-                  color: "#708679",
-                  fontSize: 13,
-                }}
-              >
-                {label}
-              </div>
-              <div
-                style={{
-                  color: green,
-                  fontSize: 32,
-                  fontWeight: 800,
-                  marginTop: 10,
-                }}
-              >
-                {value}
-              </div>
+            <div className="im5-offer-stat" key={label}>
+              <span>{label}</span>
+              <strong>{value}</strong>
             </div>
           ))}
         </div>
@@ -520,21 +478,7 @@ async function handleSubmitForApproval(offer) {
 >
   <h2 style={{ margin: 0 }}>Employment Offers</h2>
 
-  <button
-    type="button"
-    onClick={beginCreateOffer}
-    style={{
-      background: "#176b4a",
-      color: "#ffffff",
-      border: "none",
-      borderRadius: 10,
-      padding: "12px 20px",
-      fontWeight: 700,
-      cursor: "pointer",
-    }}
-  >
-    + Create Offer
-  </button>
+
 </div>
 
             <select
