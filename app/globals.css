@@ -3067,3 +3067,118 @@ a {
 @media(max-width:1300px){.im6-page .im4-overview {grid-template-columns:1fr;}.im6-page .im4-action-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:740px){.im6-page .im4-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.im6-page .im4-action-list{grid-template-columns:1fr;}.im7-openings{padding:17px;}.im7-job-row{gap:10px;}.im7-job-status{font-size:10px;}.im7-job-arrow{display:none;}}
 @media(max-width:480px){.im7-job-status{display:none;}.im6-page .im4-overview-main,.im6-page .im4-work-panel{padding:17px;}}
+
+
+/* Public/auth family — same quiet, modern visual system as workspace.
+   Scope excludes functional error/success colors and auth logic. */
+.im2-auth-page {
+ display:flex !important;align-items:center;justify-content:center;
+ min-height:100vh !important;max-width:none !important;width:100% !important;
+ padding:52px 18px !important;margin:0 !important;
+ background:#f8f7f6 !important;
+ font-family:var(--font-workspace),Inter,Arial,sans-serif !important;
+}
+.im2-auth-page .im2-auth-story {display:none !important;}
+.im2-auth-page .im2-auth-form-area {
+ width:min(100%,468px) !important;min-height:0 !important;
+ padding:0 !important;margin:0 !important;background:transparent !important;
+ display:block !important;
+}
+.im2-auth-page .im2-auth-form-wrap {
+ width:100% !important;max-width:none !important;
+ padding:36px !important;margin:0 !important;
+ border:1px solid #ebe6e9 !important;border-radius:18px !important;
+ background:#fff !important;box-shadow:0 14px 36px rgba(36,28,34,.04) !important;
+}
+.im2-auth-page .im2-auth-mobile-brand {
+ display:block !important;color:#4b3544 !important;
+ font:750 15px var(--font-workspace),sans-serif !important;
+ letter-spacing:-.015em !important;margin:10px 0 28px !important;
+}
+.im2-auth-page .im2-auth-back {font-size:11px !important;color:#7a6675 !important;}
+.im2-auth-page .im2-auth-intro {margin-bottom:24px !important;}
+.im2-auth-page .im2-auth-intro h1 {
+ color:#27252a !important;font-size:30px !important;
+ letter-spacing:-.05em !important;line-height:1.2 !important;font-weight:750 !important;
+ font-family:var(--font-workspace),sans-serif !important;
+}
+.im2-auth-page .im2-auth-overline {font-size:10px !important;letter-spacing:.12em !important;color:#987b8e !important;}
+.im2-auth-page .im2-auth-intro p {color:#827982 !important;font-size:13px !important;line-height:1.6 !important;}
+.im2-auth-page .im2-auth-form {gap:11px !important;}
+.im2-auth-page .im2-auth-form label {font-size:12px !important;color:#554b55 !important;font-weight:650 !important;}
+.im2-auth-page .im2-auth-form input {
+ min-height:44px !important;background:#fff !important;
+ border:1px solid #e3dce1 !important;border-radius:9px !important;
+ color:#302a31 !important;font:400 13px var(--font-workspace),sans-serif !important;
+ box-shadow:none !important;
+}
+.im2-auth-page .im2-auth-form input:focus-visible {outline:2px solid #aa8199 !important;outline-offset:1px !important;}
+.im2-auth-page .im2-auth-submit {
+ min-height:44px !important;background:#64435a !important;
+ color:#fff !important;border:0 !important;border-radius:9px !important;
+ box-shadow:none !important;font:700 13px var(--font-workspace),sans-serif !important;
+}
+.im2-auth-page .im2-auth-submit:hover {background:#4c3447 !important;}
+.im2-auth-page .im2-auth-help {color:#8a8189 !important;font-size:12px !important;}
+.im2-auth-page .im2-auth-help :is(a,button) {color:#634157 !important;font-weight:700 !important;}
+.im2-auth-page .im2-auth-secure {color:#aaa1a8 !important;font-size:11px !important;}
+.im2-auth-page .im2-auth-invitation {border-radius:9px !important;background:#f8f4f7 !important;border-color:#eadce5 !important;color:#5c4555 !important;}
+.im7-invite,.im7-setup {
+ width:100% !important;max-width:none !important;min-height:100vh !important;
+ margin:0 !important;background:#f8f7f6 !important;
+ color:#302b31 !important;padding:64px 18px !important;
+ font-family:var(--font-workspace),Inter,Arial,sans-serif !important;
+}
+.im7-invite > section,.im7-setup > div > section {
+ background:#fff !important;border:1px solid #ebe6e9 !important;
+ box-shadow:0 12px 36px rgba(36,28,34,.035) !important;
+ border-radius:16px !important;
+}
+.im7-invite > section {padding:35px !important;}
+.im7-setup > div > section {padding:clamp(20px,4vw,36px) !important;}
+.im7-invite h1,.im7-setup h1 {
+ color:#2c282e !important;font:730 clamp(23px,3vw,30px)/1.25 var(--font-workspace),sans-serif !important;
+ letter-spacing:-.035em !important;
+}
+.im7-invite p,.im7-setup p {font-family:var(--font-workspace),sans-serif !important;}
+.im7-invite :is(button,a[href*="/app/login"]) {
+ background:#64435a !important;color:#fff !important;border:0 !important;border-radius:9px !important;
+ font-family:var(--font-workspace),sans-serif !important;
+}
+.im7-setup a[href*="hireandinspirebychristine.com"] {
+ background:#64435a !important;color:#fff !important;border-radius:9px !important;
+}
+/* Marketing landing: preserve content/CTAs and replace over-saturated decoration. */
+.im-public {background:#fbfaf9 !important;color:#2b282d !important;font-family:var(--font-workspace),Inter,Arial,sans-serif !important;}
+.im-public :is(h1,h2,h3,p,button,a) {font-family:var(--font-workspace),Inter,Arial,sans-serif !important;}
+.im-public .nav {height:77px !important;}
+.im-public .brand {color:#40323c !important;}
+.im-public .mark {background:#64435a !important;box-shadow:none !important;border-radius:11px !important;}
+.im-public .nav-links a {color:#716972 !important;}
+.im-public .nav-actions .signin {color:#5b4052 !important;}
+.im-public .btn {border-radius:9px !important;box-shadow:none !important;transform:none !important;}
+.im-public .btn-primary {background:#64435a !important;color:#fff !important;}
+.im-public .btn-ghost {color:#64435a !important;background:#fff !important;border-color:#e5dce2 !important;}
+.im-public .hero {
+ background:#fbfaf9 !important;padding:76px 0 78px !important;
+}
+.im-public .hero:before {display:none !important;}
+.im-public .hero-inner {gap:44px !important;}
+.im-public .eyebrow {background:#f5edf3 !important;border-color:#ebdfe6 !important;color:#65475c !important;}
+.im-public .eyebrow i {background:#86677c !important;}
+.im-public h1 {color:#29272d !important;letter-spacing:-.055em !important;font-weight:730 !important;}
+.im-public .hero p {color:#766d77 !important;}
+.im-public .topline {background:#ede8eb !important;}
+.im-public :is(.product-window,.mock-panel,.faq,.step) {border-color:#eae5e9 !important;box-shadow:none !important;}
+.im-public .product-window {border-radius:14px !important;}
+.im-public .section-alt {background:#f7f5f6 !important;}
+.im-public .section-kicker {color:#806178 !important;}
+.im-public .cta-section {background:#553448 !important;}
+.im-public .cta-section :is(h2,p,.section-kicker) {color:#fff !important;}
+@media(max-width:600px) {
+ .im2-auth-page {padding:20px 12px !important;}
+ .im2-auth-page .im2-auth-form-wrap {padding:24px !important;border-radius:13px !important;}
+ .im7-invite,.im7-setup {padding:28px 12px !important;}
+ .im7-invite > section {padding:22px !important;}
+ .im-public .hero {padding:45px 0 50px !important;}
+}
