@@ -211,3 +211,114 @@
 @media(prefers-reduced-motion:reduce) {
  .im6-page :is(input,textarea,select,button,a) {transition:none !important;}
 }
+
+
+/* Primary hiring journeys — Jobs, Candidates, Pipeline, AI Matching */
+.im6-page :is(.jm-stats,.imc-stats,.tm-stats,.pl-metrics,.am-metrics) {
+ display:grid;gap:12px !important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)) !important;
+ margin-bottom:20px !important;
+}
+.im6-page :is(.jm-metric,.imc-stat,.tm-stat,.pl-metric,.am-metric) {
+ min-height:102px !important;background:#fff !important;
+ border:1px solid #ebe7e9 !important;border-radius:12px !important;
+ box-shadow:none !important;padding:16px !important;
+}
+.im6-page :is(.jm-metric,.imc-stat,.tm-stat,.pl-metric,.am-metric) :is(strong,.imc-stat-value) {
+ font-size:27px !important;color:#302b30 !important;letter-spacing:-.035em !important;font-weight:700 !important;
+}
+.im6-page :is(.jm-metric-icon,.imc-stat-icon,.tm-stat-icon,.pl-metric-icon,.am-metric-icon) {
+ background:#f5eff3 !important;color:#694b60 !important;
+ border-radius:9px !important;box-shadow:none !important;
+}
+.im6-page :is(.jm-filters,.imc-filter-grid,.pl-filters,.am-filters) {
+ background:#fff !important;border-radius:11px !important;gap:12px !important;
+}
+.im6-page :is(.jm-search,.jm-filter-select,.imc-input,.imc-select,.pl-search,.pl-select,.am-input) {
+ background:#fff !important;color:#3a343b !important;border-color:#ddd7dd !important;
+ border-radius:9px !important;min-height:40px !important;
+}
+.im6-page .jm-job-list {display:flex !important;flex-direction:column !important;gap:11px !important;}
+.im6-page .jm-job-card {padding:19px !important;border:1px solid #ebe7e9 !important;border-radius:12px !important;}
+.im6-page .jm-job-card:hover {border-color:#d8cbd4 !important;}
+.im6-page :is(.jm-job-heading,.imc-profile-name,.pl-candidate-name,.am-name) {
+ color:#29272c !important;font-weight:700 !important;letter-spacing:-.02em !important;
+}
+.im6-page :is(.jm-job-meta,.imc-meta,.pl-candidate-meta,.am-role) {color:#79717a !important;}
+.im6-page .imc-candidate-list {display:flex !important;flex-direction:column !important;gap:11px !important;}
+.im6-page .imc-candidate {border-radius:12px !important;border:1px solid #ebe7e9 !important;background:#fff !important;box-shadow:none !important;}
+.im6-page :is(.imc-avatar,.pl-avatar,.am-avatar,.tm-avatar) {
+ background:#f1e9ee !important;color:#69475d !important;border-radius:10px !important;
+}
+.im6-page :is(.imc-status,.imc-classification) {
+ border-radius:7px !important;font-size:11px !important;box-shadow:none !important;
+}
+.im6-page .pl-board-scroll {overflow-x:auto !important;max-width:100% !important;padding:0 0 12px !important;}
+.im6-page .pl-board {display:flex !important;align-items:start !important;gap:12px !important;min-width:max-content !important;}
+.im6-page .pl-column {width:285px !important;max-width:310px !important;min-width:265px !important;background:#f6f5f5 !important;border:1px solid #ebe8e9 !important;}
+.im6-page .pl-column-header {background:transparent !important;border-bottom:1px solid #ebe7e9 !important;}
+.im6-page .pl-candidate {background:#fff !important;border:1px solid #ebe7e9 !important;border-radius:10px !important;box-shadow:none !important;}
+.im6-page :is(.pl-candidate:hover,.am-candidate:hover) {box-shadow:0 3px 12px rgba(25,15,23,.035) !important;}
+.im6-page :is(.am-panel,.am-candidate,.am-result,.am-result-section) {
+ background:#fff !important;border:1px solid #ebe7e9 !important;border-radius:12px !important;
+ box-shadow:none !important;
+}
+.im6-page .am-panel {padding:19px !important;}
+.im6-page .am-candidate {padding:15px !important;}
+.im6-page :is(.am-bar-fill,.pl-progress-fill) {background:#795469 !important;}
+
+/* AI Shortlisting: remove marketing-like hero art, keep the real upload and scoring controls. */
+.im6-page .app {background:transparent !important;max-width:none !important;min-height:0 !important;width:100% !important;}
+.im6-page .im-home-content {background:transparent !important;padding:22px 0 32px !important;max-width:none !important;}
+.im6-page .im-workspace-topbar {
+ display:flex !important;align-items:center;gap:12px;flex-wrap:wrap;
+ background:transparent !important;box-shadow:none !important;
+ margin:0 0 18px !important;padding:0 !important;border:0 !important;
+}
+.im6-page .im-workspace-heading h2 {font-size:24px !important;color:#29272c !important;}
+.im6-page .im-workspace-heading .im-workspace-kicker {color:#8b7d87 !important;font-size:10px !important;}
+.im6-page .im-workspace-account {display:none !important;}
+.im6-page .im-premium-hero {
+ display:block !important;background:#fff !important;color:#2a272b !important;
+ padding:21px !important;border-radius:12px !important;
+ border:1px solid #ebe7e9 !important;box-shadow:none !important;margin-bottom:22px !important;
+}
+.im6-page .im-premium-hero h1 {font-size:20px !important;color:#29272c !important;margin:6px 0 !important;}
+.im6-page .im-premium-hero p {max-width:660px !important;color:#756d76 !important;font-size:13px !important;}
+.im6-page .im-hero-visual,.im6-page .im-hero-features {display:none !important;}
+.im6-page .im-hero-eyebrow {color:#977e90 !important;font-size:10px !important;}
+.im6-page .step {background:#fff !important;border:1px solid #ebe7e9 !important;border-radius:12px !important;box-shadow:none !important;padding:20px !important;margin-bottom:16px !important;}
+.im6-page .step-num {color:#714a62 !important;background:#f6eef3 !important;border-radius:8px !important;}
+.im6-page .step h2 {font-size:17px !important;}
+.im6-page .step .panel {background:#fff !important;border:1px solid #eee9ec !important;border-radius:11px !important;box-shadow:none !important;}
+.im6-page :is(.im-jd-tabs,.im-cv-layout,.im-jd-layout) {max-width:100% !important;}
+.im6-page :is(.im-jd-upload-area,.im-cv-upload-area) {border-radius:12px !important;border-color:#d9cbd4 !important;background:#fdfbfc !important;}
+.im6-page :is(.im-upload-button,.im-run-ai-button) {background:#64435a !important;color:#fff !important;border-radius:9px !important;box-shadow:none !important;}
+.im6-page :is(.im-upload-button,.im-run-ai-button):hover {background:#4d3446 !important;}
+
+/* Operations directory: no oversized dashboard-style promo elements */
+.im6-page .ops-grid {gap:12px !important;}
+.im6-page .ops-card {
+ background:#fff !important;border:1px solid #ebe7e9 !important;
+ border-radius:12px !important;box-shadow:none !important;min-height:0 !important;
+}
+.im6-page .ops-card:hover {box-shadow:0 3px 12px rgba(25,15,23,.035) !important;border-color:#d8cbd4 !important;}
+.im6-page .ops-card-icon {background:#f4edf1 !important;color:#604558 !important;border-radius:10px !important;}
+.im6-page .ops-card-label {color:#302930 !important;}
+.im6-page .ops-card-description {color:#817782 !important;}
+.im6-page .ops-card-action {color:#69445d !important;}
+.im6-page :is(.ops-sla-stat,.ops-monitor,.ops-sla-grid,.ops-bottom) {box-shadow:none !important;}
+/* Team, offer, interview pages match the same control and surface rhythm */
+.im6-page :is(.tm-panel,.tm-stat,.offers-content>section,.interviews-content>section) {
+ background:#fff !important;border:1px solid #ebe7e9 !important;border-radius:12px !important;box-shadow:none !important;
+}
+.im6-page :is(.tm-panel,.offers-content>section,.interviews-content>section) {padding:20px !important;}
+.im6-page :is(.tm-primary,.tm-secondary,.tm-input) {border-radius:9px !important;min-height:40px !important;box-shadow:none !important;}
+.im6-page .tm-primary {background:#64435a !important;color:#fff !important;border:1px solid #64435a !important;}
+.im6-page .tm-secondary {background:#fff !important;color:#64435a !important;border:1px solid #e5dce2 !important;}
+@media(max-width:700px){
+ .im6-page .pl-column {min-width:260px !important;width:270px !important;}
+ .im6-page .step {padding:14px !important;}
+ .im6-page .im-premium-hero {padding:16px !important;}
+ .im6-page .tm-panel {padding:15px !important;}
+}
