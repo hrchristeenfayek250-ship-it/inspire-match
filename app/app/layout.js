@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import ATSNavigation from "@/components/ATSNavigation";
 import { supabase } from "@/lib/supabase";
+import "./inspire-design.css";
 
 const LABELS = {
   dashboard: "Overview", jobs: "Jobs", candidates: "Candidates",
