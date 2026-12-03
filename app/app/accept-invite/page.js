@@ -70,7 +70,7 @@ export default function AcceptInvitePage() {
   }
 
   return (
-    <main
+    <main className="im7-invite"
       style={{
         minHeight: "100vh",
         background: "#faf9f6",
