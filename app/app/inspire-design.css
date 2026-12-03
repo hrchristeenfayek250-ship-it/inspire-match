@@ -322,3 +322,20 @@
  .im6-page .im-premium-hero {padding:16px !important;}
  .im6-page .tm-panel {padding:15px !important;}
 }
+
+
+/* Compatibility tokens for legacy widgets not yet migrated to semantic tokens. */
+.im6-app {
+ --green:#64435a;--green-soft:#4d3446;--sage:#cab8c4;
+ --sage-tint:#f5eef3;--paper:#f9f9f8;--line:#eae7e9;--copper:#a88b9f;
+}
+/* Keep PDF / print reports usable after moving navigation to the shared app shell. */
+@media print {
+ .im6-app {display:block !important;min-height:0 !important;background:#fff !important;}
+ .im6-sidebar,.im6-topbar,.im6-scrim,.im6-mobile-page-heading {display:none !important;}
+ .im6-stage {display:block !important;width:100% !important;}
+ .im6-page {padding:0 !important;width:100% !important;max-width:none !important;}
+ .im6-page :is(.ir-workspace,.ir-screen,.ir-panel) {overflow:visible !important;}
+ .im6-page table {break-inside:auto;}
+ .im6-page table tr {break-inside:avoid;}
+}
