@@ -339,3 +339,69 @@
  .im6-page table {break-inside:auto;}
  .im6-page table tr {break-inside:avoid;}
 }
+
+
+/* Candidate details, Hiring Manager, Offer approvals, Connect and analytics */
+.im6-page :is(.cp-kpis,.hm-stats,.ac-stats,.ic-metrics) {
+ display:grid !important;gap:12px !important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)) !important;
+ margin-bottom:20px !important;
+}
+.im6-page :is(.cp-kpi,.hm-stat,.ac-stat,.ic-metric) {
+ background:#fff !important;border:1px solid #ebe7e9 !important;
+ border-radius:12px !important;padding:16px !important;box-shadow:none !important;
+}
+.im6-page :is(.cp-kpi-value,.ac-stat-value,.hm-stat strong,.ic-large-count) {
+ color:#302b30 !important;font-size:26px !important;
+ font-weight:700 !important;letter-spacing:-.035em !important;
+}
+.im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) {
+ padding:0 !important;margin:0 0 22px !important;
+ background:transparent !important;border:0 !important;
+ border-radius:0 !important;box-shadow:none !important;
+ color:#29282d !important;
+}
+.im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) h1 {
+ color:#29282d !important;font-size:26px !important;font-weight:730 !important;
+}
+.im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) p {color:#807781 !important;font-size:13px !important;}
+.im6-page :is(.cp-panel,.hm-panel,.ac-panel,.ic-panel,.ic-preview,.hm-detail) {
+ background:#fff !important;border:1px solid #ebe7e9 !important;
+ border-radius:12px !important;box-shadow:none !important;
+}
+.im6-page :is(.cp-panel,.hm-panel,.ac-panel,.ic-panel) {padding:19px !important;}
+.im6-page :is(.ic-channel,.ic-job,.hm-row,.ac-decision) {
+ background:#fff !important;border:1px solid #ede9eb !important;
+ border-radius:10px !important;box-shadow:none !important;
+}
+.im6-page :is(.ic-primary,.hm-button:not(.hm-button-secondary),.ac-action-approve) {
+ background:#64435a !important;color:white !important;
+ border:1px solid #64435a !important;border-radius:9px !important;
+ box-shadow:none !important;min-height:40px !important;font-weight:650 !important;
+}
+.im6-page :is(.ic-secondary,.hm-button-secondary) {
+ background:#fff !important;color:#64435a !important;border:1px solid #e6dfe4 !important;
+ border-radius:9px !important;min-height:40px !important;box-shadow:none !important;
+}
+.im6-page :is(.ic-topbar,.ic-side-footer,.ac-hero-tag) {box-shadow:none !important;}
+.im6-page .ic-topbar {display:none !important;}
+.im6-page :is(.ic-panel-head,.hm-panel-head,.ac-panel-header) {gap:12px !important;}
+.im6-page .ic-tabs {background:#f6f4f5 !important;border-radius:9px !important;}
+.im6-page :is(.hm-tabs,.ic-tabs) button[aria-selected="true"] {
+ background:#fff !important;color:#624459 !important;border-color:#e5dce2 !important;
+}
+.im6-page :is(.ac-eyebrow,.ic-eyebrow,.hm-eyebrow) {color:#978495 !important;}
+.im6-page .ir-analytics {gap:12px !important;}
+.im6-page .ir-stage-fill {background:#816078 !important;}
+.im6-page :is(.ir-panel,.ir-kpi) {background:#fff !important;border-color:#ebe7e9 !important;}
+.im6-page .ir-export {background:#64435a !important;color:#fff !important;border-radius:9px !important;box-shadow:none !important;}
+.im6-page .ir-month {border:1px solid #e0dce0 !important;border-radius:9px !important;background:#fff !important;}
+/* Empty, muted and results states remain informative but visually quiet. */
+.im6-page :is(.hm-empty,.ac-empty,.ic-empty,.imc-empty,.jm-empty,.pl-empty,.am-empty) {
+ border-radius:11px !important;border-color:#eae5e8 !important;
+ background:#fbfafb !important;color:#817781 !important;box-shadow:none !important;
+}
+@media(max-width:700px) {
+ .im6-page :is(.cp-panel,.hm-panel,.ac-panel,.ic-panel) {padding:14px !important;}
+ .im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) h1 {font-size:23px !important;}
+}
