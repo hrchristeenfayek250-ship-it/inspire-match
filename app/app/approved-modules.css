@@ -270,3 +270,61 @@
  .im10-shell .im10-content {padding:0!important;background:#fff!important;}
  .im10-shell .im10-page table tr {break-inside:avoid;}
 }
+
+
+/* Secondary modules: same restrained hierarchy for internal finance, ops and interview kits. */
+.im10-shell .im10-page :is(
+ .im-pv-hero,.im-on-hero,.im-contracts-hero,.im-prop-hero,
+ .im-pv-top,.im-on-top,.im-contracts-top,.im-prop-top,
+ .sla-hero,.sla-topbar,.ik-head,.im-debrief-top
+) {
+ background:transparent!important;box-shadow:none!important;border:0!important;
+ border-radius:0!important;padding:0!important;margin:0 0 18px!important;color:#161A33!important;
+}
+.im10-shell .im10-page :is(
+ .im-pv-hero,.im-on-hero,.im-contracts-hero,.im-prop-hero,
+ .sla-hero
+) :is(h1,h2,strong) {color:#161A33!important;font-size:22px!important;font-weight:800!important;}
+.im10-shell .im10-page :is(.im-pv-hero,.im-on-hero,.im-contracts-hero,.im-prop-hero) p {color:#69708C!important;}
+.im10-shell .im10-page :is(.im-pv-stats,.im-on-stats,.im-contracts-stats,.today-stats) {
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:14px!important;margin:0 0 18px!important;
+}
+.im10-shell .im10-page :is(.im-pv-stats,.im-on-stats,.im-contracts-stats,.today-stats)>div {
+ background:#fff!important;border:1px solid #E4E6EF!important;border-radius:14px!important;
+ padding:16px!important;box-shadow:none!important;
+}
+.im10-shell .im10-page :is(.ik-kpi,.im-debrief-kpi) {
+ background:#fff!important;border:1px solid #E4E6EF!important;border-radius:14px!important;
+ padding:16px!important;box-shadow:none!important;
+}
+.im10-shell .im10-page :is(.ik-panel,.today-panel,.im-debrief-card,.sla-content>section) {
+ background:#fff!important;border:1px solid #E4E6EF!important;border-radius:14px!important;
+ padding:18px!important;box-shadow:none!important;color:#161A33!important;
+}
+.im10-shell .im10-page .rt-shell>aside {display:none!important;}
+.im10-shell .im10-page .rt-shell>div {width:100%!important;min-width:0!important;max-width:none!important;background:transparent!important;}
+.im10-shell .im10-page .rt-shell {grid-template-columns:1fr!important;}
+.im10-shell .im10-page :is(.sla-topbar,.sla-hero) :is(h1,h2,p) {color:#161A33!important;}
+.im10-shell .im10-page :is(.im-pv-top,.im-on-top,.im-contracts-top,.im-prop-top)>a {
+ background:#fff!important;color:#4A3FE0!important;border:1px solid #E4E6EF!important;
+ border-radius:9px!important;padding:8px 12px!important;
+}
+/* Avoid visually duplicated module-level app headers on routes with the shared sidebar. */
+.im10-shell .im10-page :is(.im-crm-top,.im-int-top,.fin-top,.today-topbar) {
+ background:transparent!important;box-shadow:none!important;border:0!important;
+}
+.im10-shell .im10-page :is(.im-crm-main,.im-int-main,.fin-main,.im-pv-main,.im-on-main,.im-contracts-main,.im-prop-main) {
+ max-width:none!important;min-width:0!important;width:100%!important;padding:0!important;margin:0!important;
+}
+.im10-shell .im10-page :is(.im-crm-inner,.im-int-inner,.fin-inner,.im-contracts-inner,.im-pv-inner,.im-on-inner,.im-prop-inner) {
+ max-width:none!important;min-width:0!important;width:100%!important;margin:0!important;
+}
+.im10-shell .im10-page :is(.im-contracts-card,.im-crm-card,.im-on-card,.im-prop-card,.im-pv-card,
+ .ik-panel,.today-panel,.im-debrief-card) :is(h2,h3) {font-size:15px!important;}
+@media(max-width:1100px){
+ .im10-shell .im10-page :is(.im-pv-stats,.im-on-stats,.im-contracts-stats,.today-stats) {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+}
+@media(max-width:600px){
+ .im10-shell .im10-page :is(.ik-panel,.today-panel,.im-debrief-card,.sla-content>section) {padding:14px!important;}
+}
