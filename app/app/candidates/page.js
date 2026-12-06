@@ -1117,7 +1117,7 @@ export default function CandidatesPage() {
           <div className="imc-content">
             {/* PAGE HEADER */}
 
-            <header className="imc-header im9-module-banner">
+            <header className="imc-header ref-module-head">
               <div>
                 <div className="imc-breadcrumb">
                   Workspace
@@ -1253,7 +1253,7 @@ export default function CandidatesPage() {
 
             {/* CLASSIFICATION OVERVIEW */}
 
-            <div className="imc-stats im9-summary-strip">
+            <div className="imc-stats ref-kpi-row">
               <StatCard
                 label="Matching Candidates"
                 value={loading ? "—" : stats.total}
