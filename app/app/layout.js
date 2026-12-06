@@ -6,6 +6,7 @@ import Link from "next/link";
 import ATSNavigation from "@/components/ATSNavigation";
 import { supabase } from "@/lib/supabase";
 import "./inspire-design.css";
+import "./approved-theme.css";
 
 const LABELS = {
   dashboard: "Overview", jobs: "Jobs", candidates: "Candidates",
@@ -50,44 +51,37 @@ export default function AppLayout({ children }) {
   }
 
   return (
-    <div className="im6-app im8-app">
-      <header className="im8-header">
-        <div className="im8-header-main">
-          <Link href="/app/dashboard" className="im8-logo" onClick={() => setMobileOpen(false)}>
-            <span className="im8-logo-symbol" aria-hidden="true">i<span>.</span></span>
-            <span className="im8-logo-wordmark"><strong>inspire match</strong><small>HIRING OPERATING SYSTEM</small></span>
-          </Link>
-          <div className="im8-header-divider" aria-hidden="true" />
-          <span className="im8-workspace-label">Recruitment Workspace</span>
-          <div className="im8-header-spacer" />
-          <Link className="im8-create" href="/app/candidates/upload">
-            <span aria-hidden="true">＋</span> Add candidate
-          </Link>
-          <Link className="im8-icon-button" href="/app/notifications" aria-label="Notifications" title="Notifications">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-          </Link>
-          <button className="im8-signout" type="button" disabled={loggingOut} onClick={signOut} title="Sign out" aria-label="Sign out">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
-          </button>
-          <button className="im8-menu-button" type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} onClick={() => setMobileOpen(v => !v)}>{mobileOpen ? "×" : "☰"}</button>
+    <div className="im6-app im10-shell">
+      {mobileOpen && <button type="button" className="im10-mobile-backdrop" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
+      <aside className={`im10-sidebar ${mobileOpen ? "im10-sidebar-open" : ""}`}>
+        <Link className="im10-brand" href="/app/dashboard" onClick={() => setMobileOpen(false)}>
+          <span className="im10-brand-mark" aria-hidden="true">✦</span>
+          <span>Inspire Match</span>
+        </Link>
+        <span className="im10-nav-caption">WORKSPACE</span>
+        <div className="im10-nav-holder"><ATSNavigation className="im10-navigation" onNavigate={() => setMobileOpen(false)} /></div>
+        <div className="im10-sidebar-bottom">
+          <span className="im10-ai-star" aria-hidden="true">✦</span>
+          <strong>Intelligent hiring</strong>
+          <small>Designed for focused, connected recruiting.</small>
         </div>
-        <div className={`im8-navigation-wrap ${mobileOpen ? "im8-nav-open" : ""}`}>
-          <div className="im8-navigation-inner">
-            <ATSNavigation className="im8-navigation" onNavigate={() => setMobileOpen(false)} />
+      </aside>
+      <div className="im10-content-area">
+        <div className="im10-topbar">
+          <button className="im10-menu" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}>☰</button>
+          <div className="im10-breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>{title}</strong></div>
+          <div className="im10-topbar-right">
+            <Link className="im10-top-link" href="/app/jobs">Jobs</Link>
+            <Link className="im10-top-icon" href="/app/notifications" title="Notifications" aria-label="Notifications">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            </Link>
+            <button className="im10-top-icon" type="button" onClick={signOut} disabled={loggingOut} aria-label="Sign out" title="Sign out">⇥</button>
           </div>
         </div>
-      </header>
-      {mobileOpen && <button type="button" className="im8-overlay" aria-label="Close menu" onClick={() => setMobileOpen(false)} />}
-      <main className="im8-main">
-        <div className="im8-current-page" aria-label="Current workspace section">
-          <span className="im8-current-dot" aria-hidden="true"/>
-          <span>{title}</span>
-          {extra.length > 0 && <span className="im8-current-sub">{subtitle}</span>}
-        </div>
-        <div className="im6-page im8-page">
-          {children}
-        </div>
-      </main>
+        <main className="im10-content">
+          <div className="im6-page im10-page">{children}</div>
+        </main>
+      </div>
     </div>
   );
 }
