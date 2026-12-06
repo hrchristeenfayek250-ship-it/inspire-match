@@ -21,6 +21,8 @@ export default function DashboardPage() {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [selectedJobId, setSelectedJobId] = useState("all");
+  const [selectedCandidateId, setSelectedCandidateId] = useState(null);
 
   useEffect(() => {
     loadDashboard();
@@ -282,51 +284,92 @@ export default function DashboardPage() {
   }, [candidates, jobs]);
 
 
-  const recentJobs = jobs.slice(0, 5);
-  const recentCandidates = candidates.slice(0, 5);
-  const stagesTotal = analytics.distribution.reduce((total, item) => total + item.count, 0);
 
+  const columns = ["Applied", "Screening", "Interview", "Shortlisted"];
+  const activeJobs = jobs.filter(j => String(j.status || "").toLowerCase() !== "closed");
+  const filtered = selectedJobId === "all" ? candidates : candidates.filter(c => String(c.job_id || "") === selectedJobId);
+  const grouped = columns.map(stage => ({ stage, people: filtered.filter(c => String(c.status || "Applied").toLowerCase() === stage.toLowerCase()) }));
+  const selectedCandidate = filtered.find(c => String(c.id) === String(selectedCandidateId)) || filtered[0] || null;
+  const selectedJob = jobs.find(j => String(j.id) === selectedJobId);
+  const displayName = (candidate) => candidate?.full_name || candidate?.name || "Unnamed candidate";
+  const initials = (value) => String(value).split(/\s+/).filter(Boolean).slice(0,2).map(s => s[0]).join("").toUpperCase() || "C";
   return (
-    <div className="im8-dashboard">
-      <header className="im8-heading">
-        <div><span className="im8-overline">HIRING COMMAND CENTER</span><h1>Your hiring, in motion<span className="im8-heading-mark">.</span></h1><p>A focused view of your recruitment activity and what needs attention.</p></div>
-        <div className="im8-heading-actions"><Link href="/app/pipeline" className="im8-action-quiet">Explore pipeline ↗</Link><Link href="/app/jobs" className="im8-action-primary">＋ Manage jobs</Link></div>
+    <div className="im10-dashboard">
+      <header className="im10-dash-header">
+        <div><h1>Recruitment Dashboard</h1><p>Manage jobs, review candidates and move hiring forward.</p></div>
+        <div className="im10-actions"><Link className="im10-btn" href="/app/reports">View reports</Link><Link className="im10-btn im10-btn-primary" href="/app/jobs">＋ Manage jobs</Link></div>
       </header>
-      {error && <div className="im8-error" role="alert"><strong>Dashboard unavailable</strong><p>{error}</p><button type="button" onClick={loadDashboard}>Try again</button></div>}
-      <section className="im8-today" aria-label="Hiring summary">
-        <div className="im8-today-heading"><span className="im8-eyebrow">WORKSPACE PULSE</span><strong>{loading ? "Refreshing…" : "Current overview"}</strong></div>
-        <div className="im8-pulse-metrics">
-          {[
-            ["Active jobs",analytics.activeJobs,"/app/jobs","Open requisitions","01"],
-            ["Candidates",candidates.length,"/app/candidates","Talent database","02"],
-            ["Screening",analytics.distribution[1].count,"/app/pipeline","To review","03"],
-            ["Hired",analytics.hired,"/app/reports","Placements","04"]
-          ].map(([name,value,href,note,number]) => <Link href={href} className="im8-pulse-item" key={name}><span className="im8-pulse-label">{name}<small>{number}</small></span><strong>{loading ? "—" : value}</strong><span className="im8-pulse-hint">{note}<span aria-hidden="true">↗</span></span></Link>)}
-        </div>
+      {error && <div className="im10-alert" role="alert">{error} <button type="button" onClick={loadDashboard}>Retry</button></div>}
+      <section className="im10-kpis" aria-label="Recruitment metrics">
+        {[
+          ["Open roles", analytics.activeJobs, "Active hiring requisitions"],
+          ["Active candidates", candidates.filter(c => !["hired","rejected"].includes(String(c.status||"").toLowerCase())).length, "In the hiring process"],
+          ["Avg. time to hire", analytics.averageTimeToHire == null ? "—" : analytics.averageTimeToHire + " days", "Based on saved hire dates"],
+          ["Hired", analytics.hired, "Successful placements"]
+        ].map(([name, value, note]) =>
+          <div className="im10-kpi" key={name}><span>{name}</span><strong>{loading ? "—" : value}</strong><small>{note}</small></div>
+        )}
       </section>
-      <div className="im8-workgrid">
-        <div className="im8-workgrid-primary">
-          <section className="im8-list-panel">
-            <div className="im8-panel-head"><div><span className="im8-eyebrow">OPEN REQUISITIONS</span><h2>Hiring in progress</h2><p>Pick up where your team left off.</p></div><Link href="/app/jobs">All jobs ↗</Link></div>
-            {loading ? <div className="im8-empty">Loading jobs…</div> : recentJobs.length === 0 ? <div className="im8-empty"><strong>No jobs yet</strong><p>Create a requisition to start hiring.</p><Link href="/app/jobs">Manage jobs →</Link></div> : <div className="im8-rows">{recentJobs.map(job => <Link href={"/app/jobs/"+encodeURIComponent(job.id)} key={job.id} className="im8-job-row"><span className="im8-list-icon">{String(job.title||"J").charAt(0).toUpperCase()}</span><span className="im8-row-main"><strong>{job.title||"Untitled job"}</strong><small>{[job.department,job.location,job.employment_type].filter(Boolean).join(" · ")||"Recruitment opening"}</small></span><span className="im8-status">{job.status||"Open"}</span><span className="im8-row-arrow">→</span></Link>)}</div>}
+      <div className="im10-dash-grid">
+        <div className="im10-dash-main">
+          <section className="im10-panel">
+            <div className="im10-panel-head">
+              <div><h2>{selectedJob ? selectedJob.title || "Job pipeline" : "Candidate pipeline"}</h2><small>{loading ? "Loading..." : filtered.length + " candidates"} · Drag and stage changes are available in the full Pipeline</small></div>
+              <select className="im10-job-choice" aria-label="Filter candidates by job" value={selectedJobId} onChange={e => { setSelectedJobId(e.target.value); setSelectedCandidateId(null); }}>
+                <option value="all">All job openings</option>
+                {jobs.map(j => <option key={j.id} value={String(j.id)}>{j.title || "Untitled job"}</option>)}
+              </select>
+            </div>
+            {loading ? <div className="im10-empty">Loading your recruitment pipeline...</div> : (
+              <div className="im10-board">
+                {grouped.map(({stage,people}) => <div className="im10-board-col" key={stage}>
+                  <h3>{stage} <span>{people.length}</span></h3>
+                  {people.length ? people.slice(0,8).map(candidate => {
+                    const isSelected = String(selectedCandidate?.id) === String(candidate.id);
+                    return <button type="button" key={candidate.id} className="im10-candidate-card" aria-pressed={isSelected}
+                      onClick={() => setSelectedCandidateId(String(candidate.id))}>
+                      <strong>{displayName(candidate)}</strong>
+                      <small>{candidate.current_title || candidate.job_title || "Candidate"}</small>
+                      <em>{candidate.location || "View details"} · {stage}</em>
+                    </button>;
+                  }) : <p className="im10-column-empty">No candidates</p>}
+                  {people.length > 8 && <Link href="/app/pipeline" className="im10-btn">+ {people.length-8} more</Link>}
+                </div>)}
+              </div>
+            )}
           </section>
-          <section className="im8-list-panel">
-            <div className="im8-panel-head"><div><span className="im8-eyebrow">TALENT ACTIVITY</span><h2>Recent candidates</h2><p>Talent added to your workspace.</p></div><Link href="/app/candidates">All candidates ↗</Link></div>
-            {loading ? <div className="im8-empty">Loading candidates…</div> : recentCandidates.length === 0 ? <div className="im8-empty"><strong>No candidates yet</strong><p>Upload a CV to start building your pipeline.</p><Link href="/app/candidates/upload">Upload CV →</Link></div> : <div className="im8-rows">{recentCandidates.map(candidate => <Link href={"/app/candidates/"+encodeURIComponent(candidate.id)} key={candidate.id} className="im8-job-row"><span className="im8-list-icon im8-person-icon">{String(candidate.full_name||"C").charAt(0).toUpperCase()}</span><span className="im8-row-main"><strong>{candidate.full_name||"Unnamed candidate"}</strong><small>{candidate.current_title||"Candidate profile"}</small></span><span className="im8-status">{candidate.status||"Unclassified"}</span><span className="im8-row-arrow">→</span></Link>)}</div>}
+          <section className="im10-panel">
+            <div className="im10-panel-head"><h2>Active job openings</h2><Link className="im10-btn" href="/app/jobs">All jobs →</Link></div>
+            {loading ? <div className="im10-empty">Loading jobs...</div> : activeJobs.length ? (
+              <div className="im10-schedule-links">
+                {activeJobs.slice(0,5).map(job => <Link key={job.id} href={"/app/jobs/"+encodeURIComponent(job.id)}><span>{job.title || "Untitled role"}<small style={{display:"block",color:"var(--im10-muted)",fontWeight:400}}>{[job.department,job.location].filter(Boolean).join(" · ") || "Open requisition"}</small></span><span>↗</span></Link>)}
+              </div>
+            ) : <div className="im10-empty">No open job requisitions yet.</div>}
           </section>
         </div>
-        <aside className="im8-focus-rail">
-          <section className="im8-focus-card"><span className="im8-eyebrow">YOUR NEXT MOVE</span><h2>What would you like to do?</h2><p>Jump straight into the hiring workflow.</p><div className="im8-task-stack">
-            <Link href="/app/candidates/upload"><span className="im8-task-symbol">↑</span><span><strong>Add talent</strong><small>Upload and parse a CV</small></span><span>↗</span></Link>
-            <Link href="/app/interviews"><span className="im8-task-symbol">▦</span><span><strong>Plan interviews</strong><small>Schedule and evaluate</small></span><span>↗</span></Link>
-            <Link href="/app/matching"><span className="im8-task-symbol">✧</span><span><strong>AI matching</strong><small>Find the right fit</small></span><span>↗</span></Link>
-            <Link href="/app/offers"><span className="im8-task-symbol">▤</span><span><strong>Manage offers</strong><small>Review decisions</small></span><span>↗</span></Link>
-          </div></section>
-          <section className="im8-pipeline-card"><div className="im8-pipeline-title"><span className="im8-eyebrow">CANDIDATE JOURNEY</span><Link href="/app/pipeline">View board ↗</Link></div><h2>Pipeline breakdown</h2><p>Current candidate stages</p><div className="im8-stage-bars">
-            {analytics.distribution.map((item,i) => <div className="im8-stage" key={item.stage}><div className="im8-stage-label"><span><i className={"im8-stage-dot im8-stage-dot-"+i}/>{item.stage}</span><strong>{loading?"—":item.count}</strong></div><div className="im8-stage-track"><div className={"im8-stage-fill im8-stage-fill-"+i} style={{width:(stagesTotal?item.count/stagesTotal*100:0)+"%"}}/></div></div>)}
-          </div><div className="im8-pipeline-footer"><span>{loading?"—":analytics.last30} new in last 30 days</span><span>{loading?"—":analytics.unassigned} unassigned</span></div></section>
-          <section className="im8-insight-strip"><span className="im8-eyebrow">HIRING EFFICIENCY</span><div><span>Time to hire</span><strong>{loading?"—":analytics.averageTimeToHire??"N/A"}{!loading&&analytics.averageTimeToHire!==null?<small> days</small>:null}</strong></div><div><span>Time to fill</span><strong>{loading?"—":analytics.averageTimeToFill??"N/A"}{!loading&&analytics.averageTimeToFill!==null?<small> days</small>:null}</strong></div><Link href="/app/reports">Detailed analytics →</Link></section>
-        </aside>
+        <div className="im10-dash-rail">
+          <section className="im10-panel">
+            <div className="im10-panel-head"><h2>Candidate details</h2><small>{selectedCandidate ? "Selected profile" : "No selection"}</small></div>
+            {selectedCandidate ? <>
+              <div className="im10-person"><span className="im10-avatar">{initials(displayName(selectedCandidate))}</span><div><strong>{displayName(selectedCandidate)}</strong><small>{selectedCandidate.current_title || "Candidate"}</small></div></div>
+              <div className="im10-detail-data">
+                <div><span>Recruitment stage</span><strong>{selectedCandidate.status || "Applied"}</strong></div>
+                <div><span>Location</span><strong>{selectedCandidate.location || "Not provided"}</strong></div>
+                <div><span>Job opening</span><strong>{jobs.find(j => String(j.id) === String(selectedCandidate.job_id))?.title || "Talent pool / Unassigned"}</strong></div>
+              </div>
+              <div className="im10-detail-actions"><Link className="im10-btn im10-btn-primary" href={"/app/candidates/"+encodeURIComponent(selectedCandidate.id)}>View profile →</Link><Link className="im10-btn" href="/app/matching">AI Matching</Link></div>
+            </> : <div className="im10-empty">Select a candidate from the board to review their details.</div>}
+          </section>
+          <section className="im10-panel">
+            <div className="im10-panel-head"><h2>Recruitment shortcuts</h2></div>
+            <div className="im10-schedule-links">
+              <Link href="/app/interviews">Interviews & scheduling <span>↗</span></Link>
+              <Link href="/app/ai-shortlisting">AI shortlisting <span>↗</span></Link>
+              <Link href="/app/offers">Offer approvals <span>↗</span></Link>
+              <Link href="/app/pipeline">Full recruitment board <span>↗</span></Link>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   );
