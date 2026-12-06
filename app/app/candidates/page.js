@@ -1116,7 +1116,7 @@ export default function CandidatesPage() {
           <div className="imc-content">
             {/* PAGE HEADER */}
 
-            <header className="imc-header">
+            <header className="imc-header im9-module-banner">
               <div>
                 <div className="imc-breadcrumb">
                   Workspace
@@ -1162,7 +1162,7 @@ export default function CandidatesPage() {
 
             {/* CLASSIFICATION OVERVIEW */}
 
-            <div className="imc-stats">
+            <div className="imc-stats im9-summary-strip">
               <StatCard
                 label="Matching Candidates"
                 value={loading ? "—" : stats.total}
@@ -1194,7 +1194,7 @@ export default function CandidatesPage() {
 
             {/* SEARCH AND FILTERS */}
 
-            <section className="imc-panel">
+            <section className="imc-panel im9-filter-panel">
               <div className="imc-panel-header">
                 <div>
                   <h2>Search & Filters</h2>
