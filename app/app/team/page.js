@@ -1062,7 +1062,7 @@ body: JSON.stringify({ email, role: inviteRole }),
           )}
 
           <div className="tm-content">
-            <header className="tm-header">
+            <header className="tm-header ref-module-head">
               <div>
                 <div className="tm-breadcrumb">
                   Workspace / <strong>Team</strong>
@@ -1101,7 +1101,7 @@ body: JSON.stringify({ email, role: inviteRole }),
             )}
 
             {loading ? (
-              <section className="tm-panel">
+              <section className="tm-panel ref-panel">
                 Loading team information...
               </section>
             ) : !company ? (
@@ -1123,7 +1123,7 @@ body: JSON.stringify({ email, role: inviteRole }),
               </section>
             ) : (
               <>
-                <div className="tm-stats">
+                <div className="tm-stats ref-kpi-row">
                   <InfoCard
                     label="Company"
                     value={company.name}
