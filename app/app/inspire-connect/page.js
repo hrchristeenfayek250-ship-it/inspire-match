@@ -64,11 +64,11 @@ export default function InspireConnectPage(){
  <main className="ic-main">
   <div className="ic-topbar"><div className="ic-breadcrumb">Workspace <span>/</span> Integrations <span>/</span> Inspire Connect</div><Link className="ic-toplink" href="/app/dashboard">Back to dashboard ↗</Link></div>
   <div className="ic-content">
-   <div className="ic-heading"><div><div className="ic-eyebrow">RECRUITMENT ECOSYSTEM</div><h1>Inspire Connect<span className="ic-beta">BETA</span></h1><p>Manage the channels that bring talent into your recruitment workspace.</p></div><div className="ic-actions" style={{marginTop:0}}><Link href="/app/applications-inbox" className="ic-primary">Applications Inbox →</Link>{ready&&<Link href={careerUrl} target="_blank" rel="noopener noreferrer" className="ic-secondary">View Career Page ↗</Link>}</div></div>
+   <div className="ic-heading ref-module-head"><div><div className="ic-eyebrow">RECRUITMENT ECOSYSTEM</div><h1>Inspire Connect<span className="ic-beta">BETA</span></h1><p>Manage the channels that bring talent into your recruitment workspace.</p></div><div className="ic-actions" style={{marginTop:0}}><Link href="/app/applications-inbox" className="ic-primary">Applications Inbox →</Link>{ready&&<Link href={careerUrl} target="_blank" rel="noopener noreferrer" className="ic-secondary">View Career Page ↗</Link>}</div></div>
    {error&&<div className="ic-alert ic-error" role="alert">{error}</div>}
    {notice&&<div className="ic-alert ic-success" role="status">{notice}</div>}
    {loading?<div className="ic-panel">Loading your recruitment integrations…</div>:<>
-    <div className="ic-metrics">
+    <div className="ic-metrics ref-kpi-row">
      <div className="ic-metric"><div className="ic-metric-head">Career page <span>◈</span></div><strong>{savedSite?.is_live?"Live":"Not live"}</strong><small>{ready?"Your career portal is configured":"Set up your branded page"}</small></div>
      <div className="ic-metric"><div className="ic-metric-head">Published jobs <span>▣</span></div><strong>{published}</strong><small>Of {jobs.length} jobs in your company</small></div>
      <div className="ic-metric"><div className="ic-metric-head">Available intake channels <span>◎</span></div><strong>1</strong><small>Career page applications enabled</small></div>
