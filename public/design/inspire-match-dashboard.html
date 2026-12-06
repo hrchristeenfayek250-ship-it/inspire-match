@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inspire Match – Dashboard</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#F4F5F9;--surface:#FFFFFF;--ink:#161A33;--muted:#69708C;--line:#E4E6EF;
+  --brand:#4A3FE0;--brand-soft:#ECEAFD;--match:#12A582;--match-soft:#DDF5EE;
+  --warn:#D98A1F;--warn-soft:#FBEFD9;--risk:#D6455D;--risk-soft:#FBE3E7;--side:#161A33;--side-ink:#C9CCE0;
+  color-scheme:light;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1020;--surface:#171A30;--ink:#EDEEF8;--muted:#9096B3;--line:#272B48;
+    --brand:#8E85FF;--brand-soft:#26244F;--match:#37D0A8;--match-soft:#15332F;
+    --warn:#F0B35A;--warn-soft:#3A2D17;--risk:#FF7A8E;--risk-soft:#3C1B25;--side:#0A0B17;--side-ink:#9096B3;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1020;--surface:#171A30;--ink:#EDEEF8;--muted:#9096B3;--line:#272B48;
+  --brand:#8E85FF;--brand-soft:#26244F;--match:#37D0A8;--match-soft:#15332F;
+  --warn:#F0B35A;--warn-soft:#3A2D17;--risk:#FF7A8E;--risk-soft:#3C1B25;--side:#0A0B17;--side-ink:#9096B3;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--side);color:var(--side-ink);padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:17px;padding:0 8px}
+.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6A5CFF,#12A582);display:grid;place-items:center;font-style:normal;font-size:15px}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:9px;color:inherit;text-decoration:none;font-weight:500}
+nav a:hover{background:rgba(255,255,255,.06)}
+nav a.on{background:rgba(255,255,255,.1);color:#fff}
+nav a b{background:var(--brand);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px}
+.side-foot{margin-top:auto;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);font-size:12px}
+.side-foot strong{color:#fff;display:block}
+main{padding:24px 28px 40px;min-width:0}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+h1{font-size:24px;margin:0;font-weight:800;letter-spacing:-.02em}
+header p{margin:2px 0 0;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.search{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:240px;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:600}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi span{color:var(--muted);font-size:12.5px}
+.kpi strong{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;margin:2px 0}
+.kpi em{font-style:normal;font-size:12px;font-weight:600}
+.up{color:var(--match)}.down{color:var(--risk)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h2{font-size:15px;margin:0 0 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.panel h2 small{color:var(--muted);font-weight:500}
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px}
+.col{flex:0 0 190px;background:var(--bg);border-radius:12px;padding:10px}
+.col h3{margin:2px 4px 10px;font-size:12.5px;display:flex;justify-content:space-between;color:var(--muted);font-weight:600}
+.card{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;display:block}
+.card:hover,.card[aria-pressed="true"]{border-color:var(--brand)}
+.card b{display:block;font-size:13px}
+.card small{color:var(--muted);display:block;margin-bottom:8px}
+.bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--match);border-radius:9px}
+.sc{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:5px;color:var(--match)}
+.detail{display:flex;flex-direction:column;gap:14px}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800}
+.ring{--p:90;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--match) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring span{width:72px;height:72px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:22px;font-weight:800}
+.row{display:flex;gap:16px;align-items:center}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--match-soft);color:var(--match)}
+.tag.gap{background:var(--warn-soft);color:var(--warn)}
+.ai{background:var(--brand-soft);border-radius:12px;padding:12px;font-size:13px}
+.ai b{color:var(--brand)}
+.acts{display:flex;gap:8px}.acts .btn{flex:1}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+ul.list small{color:var(--muted);display:block}
+.pill{align-self:center;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.pill.g{background:var(--match-soft);color:var(--match)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.r{background:var(--risk-soft);color:var(--risk)}
+.stack{display:flex;flex-direction:column;gap:18px}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;flex-direction:row;align-items:center;padding:12px;overflow-x:auto;gap:12px}
+  nav{flex-direction:row}nav a{white-space:nowrap}.side-foot{display:none}
+  main{padding:18px 14px 32px}.search{min-width:0;flex:1}
+}
+@media (prefers-reduced-motion:no-preference){.ring{transition:background .4s}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo"><i>✦</i>Inspire Match</div>
+  <nav aria-label="Main">
+    <a class="on" href="#dashboard">Dashboard</a>
+    <a href="#jobs">Jobs <b>12</b></a>
+    <a href="#candidates">Candidates</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#interviews">Interviews <b>5</b></a>
+    <a href="#talent">Talent pool</a>
+    <a href="#reports">Reports</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  <div class="side-foot"><strong>AI matching is on</strong>Candidates are scored against each job's must-have skills.</div>
+</aside>
+<main>
+  <header>
+    <div><h1>Good morning, Christeen</h1><p>5 interviews this week and 18 candidates waiting for review.</p></div>
+    <div class="tools">
+      <input class="search" type="search" placeholder="Search candidates, jobs, skills" aria-label="Search">
+      <button class="btn">Export</button>
+      <button class="btn p">Post a job</button>
+    </div>
+  </header>
+
+  <section class="kpis" aria-label="Key numbers">
+    <div class="kpi"><span>Open roles</span><strong>12</strong><em class="up">+2 this month</em></div>
+    <div class="kpi"><span>Active candidates</span><strong>248</strong><em class="up">+14% vs last month</em></div>
+    <div class="kpi"><span>Avg. time to hire</span><strong>21 days</strong><em class="up">3 days faster</em></div>
+    <div class="kpi"><span>Offer acceptance</span><strong>82%</strong><em class="down">4% lower</em></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="pl">
+      <h2 id="pl">Senior Product Designer <small>Pipeline · 46 candidates</small></h2>
+      <div class="board" id="board"></div>
+    </section>
+
+    <div class="stack">
+      <section class="panel detail" aria-live="polite" id="detail"></section>
+      <section class="panel">
+        <h2>Today's schedule <small>Dec 6</small></h2>
+        <ul class="list">
+          <li><div>Technical interview<small>Omar Nassar · 11:00</small></div><span class="pill g">Confirmed</span></li>
+          <li><div>Culture chat<small>Mariam Adel · 13:30</small></div><span class="pill w">Awaiting reply</span></li>
+          <li><div>Offer call<small>Karim Samy · 16:00</small></div><span class="pill r">Needs approval</span></li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+</div>
+
+<script>
+var people=[
+ {n:"Nour Hassan",r:"Product Designer · 6 yrs",s:94,st:0,sk:["Figma","Design systems","User research"],gap:["B2B SaaS"],note:"Strong portfolio of enterprise tools. Her last role matches your team size."},
+ {n:"Omar Nassar",r:"UX Lead · 8 yrs",s:91,st:2,sk:["Figma","Prototyping","Mentoring"],gap:["Motion"],note:"Led a redesign that cut onboarding time by 30%. Interview is today."},
+ {n:"Salma Khaled",r:"UI Designer · 4 yrs",s:86,st:0,sk:["Figma","Branding"],gap:["Research","Design systems"],note:"Great visual craft, lighter on research. Consider a design exercise."},
+ {n:"Youssef Magdy",r:"Product Designer · 5 yrs",s:82,st:1,sk:["Figma","User research"],gap:["Design systems"],note:"Phone screen went well. Salary expectation is within budget."},
+ {n:"Mariam Adel",r:"Senior Designer · 7 yrs",s:88,st:1,sk:["Design systems","Research","Workshops"],gap:["Motion"],note:"Excellent communicator. Culture chat is scheduled for 13:30."},
+ {n:"Karim Samy",r:"Design Manager · 10 yrs",s:90,st:3,sk:["Leadership","Design systems"],gap:["Hands-on Figma"],note:"Offer ready for approval. Compensation is 6% above band."},
+ {n:"Hana Fouad",r:"Product Designer · 3 yrs",s:74,st:0,sk:["Figma","Prototyping"],gap:["Research","B2B SaaS"],note:"Promising but early in career. Keep in the talent pool."}
+];
+var cols=["Applied","Screening","Interview","Offer"],sel=0;
+function ini(n){return n.split(" ").map(function(x){return x[0]}).join("")}
+function drawBoard(){
+  var h="";
+  cols.forEach(function(c,ci){
+    var items=people.map(function(p,i){return{p:p,i:i}}).filter(function(o){return o.p.st===ci});
+    h+='<div class="col"><h3>'+c+'<span>'+items.length+'</span></h3>';
+    items.forEach(function(o){
+      h+='<button class="card" data-i="'+o.i+'" aria-pressed="'+(o.i===sel)+'"><b>'+o.p.n+'</b><small>'+o.p.r+'</small><div class="bar"><i style="width:'+o.p.s+'%"></i></div><div class="sc"><span>Match</span><span>'+o.p.s+'%</span></div></button>';
+    });
+    h+='</div>';
+  });
+  document.getElementById("board").innerHTML=h;
+}
+function drawDetail(){
+  var p=people[sel];
+  var sk=p.sk.map(function(s){return'<span class="tag">'+s+'</span>'}).join("");
+  var gp=p.gap.map(function(s){return'<span class="tag gap">'+s+'</span>'}).join("");
+  document.getElementById("detail").innerHTML=
+   '<div class="who"><div class="av">'+ini(p.n)+'</div><div><b>'+p.n+'</b><div style="color:var(--muted)">'+p.r+'</div></div></div>'+
+   '<div class="row"><div class="ring" style="--p:'+p.s+'"><span>'+p.s+'%</span></div><div><b>Match score</b><div style="color:var(--muted)">Based on skills, experience and role fit.</div></div></div>'+
+   '<div><b>Matched skills</b><div class="skills" style="margin-top:6px">'+sk+'</div></div>'+
+   '<div><b>Gaps to explore</b><div class="skills" style="margin-top:6px">'+gp+'</div></div>'+
+   '<div class="ai"><b>AI summary.</b> '+p.note+'</div>'+
+   '<div class="acts"><button class="btn">Reject</button><button class="btn p">Move to '+(cols[p.st+1]||"hired")+'</button></div>';
+}
+document.getElementById("board").addEventListener("click",function(e){
+  var b=e.target.closest(".card");if(!b)return;
+  sel=+b.dataset.i;drawBoard();drawDetail();
+});
+drawBoard();drawDetail();
+</script>
+</body>
+</html>
