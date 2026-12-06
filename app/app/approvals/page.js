@@ -419,7 +419,7 @@ export default function ApprovalCenterPage() {
             hiring decisions across your recruitment process.
           </p>
 
-          <section className="ac-hero">
+          <section className="ac-hero ref-module-head">
             <div>
               <div className="ac-eyebrow" style={{ color: "#a9e9c6" }}>
                 HIRING GOVERNANCE
@@ -435,7 +435,7 @@ export default function ApprovalCenterPage() {
             </div>
           </section>
 
-          <section className="ac-stats">
+          <section className="ac-stats ref-kpi-row">
             {[
               { label: "Assigned to Me", value: items.length, icon: "▤" },
               { label: "Pending Review", value: pendingCount, icon: "◷" }
