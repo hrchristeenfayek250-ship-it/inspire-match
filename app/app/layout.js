@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase";
 import "./inspire-design.css";
 import "./approved-theme.css";
 import "./reference-exact.css";
+import "./approved-modules.css";
 
 const LABELS = {
   dashboard: "Overview", jobs: "Jobs", candidates: "Candidates",
