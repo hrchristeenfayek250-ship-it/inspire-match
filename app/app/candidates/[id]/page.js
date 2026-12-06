@@ -1095,7 +1095,7 @@ company_id: candidate.company_id,
           <strong>Candidate Profile</strong>
         </div>
 
-        <header className="cp-header">
+        <header className="cp-header ref-module-head">
           <div className="cp-heading">
             <h1>Candidate Profile</h1>
             <p>
@@ -1117,7 +1117,7 @@ company_id: candidate.company_id,
           </div>
         </header>
 
-        <div className="cp-kpis">
+        <div className="cp-kpis ref-kpi-row">
           <div className="cp-kpi">
             <span className="cp-kpi-label">
               Recruitment Stage
