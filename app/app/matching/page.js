@@ -495,7 +495,7 @@ export default function MatchingPage() {
           )}
 
           <div className="am-content">
-            <header className="am-header">
+            <header className="am-header ref-module-head">
               <div>
                 <div className="am-breadcrumb">
                   Workspace / <strong>AI Matching</strong>
@@ -525,7 +525,7 @@ export default function MatchingPage() {
               </div>
             )}
 
-            <section className="am-panel">
+            <section className="am-panel ref-panel">
               <h2>Select Job Requisition</h2>
               <p>
                 Compare candidates against a specific job.
@@ -566,7 +566,7 @@ export default function MatchingPage() {
               </div>
             ) : (
               <>
-                <div className="am-metrics">
+                <div className="am-metrics ref-kpi-row">
                   <Metric icon="users" label="Candidates"
                     value={stats.total}
                     note="Available for evaluation" />
