@@ -434,7 +434,7 @@ async function handleSubmitForApproval(offer) {
         <main className="offers-content">
          
       
-        <header className="im5-offers-heading">
+        <header className="im5-offers-heading ref-module-head">
           <div>
             <span className="im5-page-eyebrow">HIRING WORKSPACE / OFFERS</span>
             <h1>Employment Offers</h1>
@@ -443,7 +443,7 @@ async function handleSubmitForApproval(offer) {
           <button type="button" className="im5-create-offer" onClick={beginCreateOffer}>+ Create Offer</button>
         </header>
 
-        <div className="im5-offers-stats" aria-label="Offer overview">
+        <div className="im5-offers-stats ref-kpi-row" aria-label="Offer overview">
           {[
             ["Total Offers", offers.length],
             ["Pending Approval", pending],
