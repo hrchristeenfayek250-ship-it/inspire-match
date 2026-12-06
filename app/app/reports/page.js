@@ -1957,7 +1957,7 @@ table th {
             Workspace / <strong>Reports & Analytics</strong>
           </div>
 
-          <header className="ir-header">
+          <header className="ir-header ref-module-head">
             <div>
               <h1>Inspire Reports</h1>
               <p>
@@ -1988,7 +1988,7 @@ table th {
             </div>
           </header>
 
-          <div className="ir-kpis">
+          <div className="ir-kpis ref-kpi-row">
             {[
               {
                 label: "Candidates Added",
@@ -2060,7 +2060,7 @@ value: monthlyCandidates.length,
 
 {/* PIPELINE COVERAGE & HIRING READINESS */}
 <section
-  className="ir-panel"
+  className="ir-panel ref-panel"
   style={{
     marginBottom: 28,
     padding: 28,
