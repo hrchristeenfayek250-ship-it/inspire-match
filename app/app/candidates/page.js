@@ -169,6 +169,7 @@ export default function CandidatesPage() {
   const [recruitmentFilter, setRecruitmentFilter] = useState("All types");
   const [locationFilter, setLocationFilter] = useState("");
   const [minExperience, setMinExperience] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -1160,47 +1161,14 @@ export default function CandidatesPage() {
               </div>
             )}
 
-            {/* CLASSIFICATION OVERVIEW */}
-
-            <div className="imc-stats im9-summary-strip">
-              <StatCard
-                label="Matching Candidates"
-                value={loading ? "—" : stats.total}
-                icon="users"
-                description="Candidates in current results"
-              />
-
-              <StatCard
-                label="Active Recruitment"
-                value={loading ? "—" : stats.active}
-                icon="briefcase"
-                description="In active recruitment"
-              />
-
-              <StatCard
-                label="Talent Pool"
-                value={loading ? "—" : stats.talent}
-                icon="users"
-                description="Available talent profiles"
-              />
-
-              <StatCard
-                label="Not Classified"
-                value={loading ? "—" : stats.unclassified}
-                icon="filter"
-                description="Awaiting classification"
-              />
-            </div>
-
             {/* SEARCH AND FILTERS */}
 
             <section className="imc-panel im9-filter-panel">
               <div className="imc-panel-header">
                 <div>
-                  <h2>Search & Filters</h2>
+                  <h2>Find the right talent</h2>
                   <p>
-                    Find candidates using their profile
-                    information.
+                    Search directly, or refine your results with additional filters.
                   </p>
                 </div>
 
@@ -1216,18 +1184,8 @@ export default function CandidatesPage() {
                 </button>
               </div>
 
-              <div className="imc-filter-grid">
-                <Field label="Search Candidates">
-                  <input
-                    className="imc-input"
-                    value={search}
-                    onChange={(e) =>
-                      setSearch(e.target.value)
-                    }
-                    placeholder="Name, title, skills..."
-                  />
-                </Field>
-
+              <div className="im10-searchbar"><label className="im10-search-field"><span>Search people, skills or job titles</span><input className="imc-input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search the talent database…" /></label><button type="button" className="im10-filter-toggle" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(o => !o)}>{filtersOpen ? "Hide filters −" : "Advanced filters +"}</button></div>
+              {filtersOpen && <div className="imc-filter-grid">
                 <Field label="Candidate Status">
                   <select
                     className="imc-select"
@@ -1290,8 +1248,40 @@ export default function CandidatesPage() {
                     placeholder="Years"
                   />
                 </Field>
-              </div>
+              </div>}
             </section>
+
+            {/* CLASSIFICATION OVERVIEW */}
+
+            <div className="imc-stats im9-summary-strip">
+              <StatCard
+                label="Matching Candidates"
+                value={loading ? "—" : stats.total}
+                icon="users"
+                description="Candidates in current results"
+              />
+
+              <StatCard
+                label="Active Recruitment"
+                value={loading ? "—" : stats.active}
+                icon="briefcase"
+                description="In active recruitment"
+              />
+
+              <StatCard
+                label="Talent Pool"
+                value={loading ? "—" : stats.talent}
+                icon="users"
+                description="Available talent profiles"
+              />
+
+              <StatCard
+                label="Not Classified"
+                value={loading ? "—" : stats.unclassified}
+                icon="filter"
+                description="Awaiting classification"
+              />
+            </div>
 
             {/* RESULTS HEADER */}
 
