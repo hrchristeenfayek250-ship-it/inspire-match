@@ -142,7 +142,7 @@ export default function ATSNavigation({
         href={href}
         title={label}
         aria-label={label}
-        onClick={onNavigate}
+        onClick={() => { setExpanded({}); onNavigate?.(); }}
         className={`inspire-nav-link ${linkClassName} ${active ? "active" : ""}`.trim()}
         aria-current={active ? "page" : undefined}
       >
@@ -175,11 +175,11 @@ export default function ATSNavigation({
         {groups.map(([label, paths], index) => {
           const items = visibleNavigation.filter(([, href]) => paths.includes(href));
           if (!items.length) return null;
-          const open = items.some(([, href]) => isActive(href)) || (expanded[label] ?? false);
+          const open = expanded[label] ?? false;
           return <div key={label}>
-            <button type="button" className="inspire-nav-more" aria-expanded={open}
+            <button type="button" className={`inspire-nav-more ${items.some(([, href]) => isActive(href)) ? "active" : ""}`} aria-expanded={open}
               aria-controls={navId + "-" + index}
-              onClick={() => setExpanded(prev => ({ ...prev, [label]: !open }))}>
+              onClick={() => setExpanded({ [label]: !open })}>
               <span className="inspire-nav-symbol"><NavigationIcon href={paths[0]} /></span>
               <span className="inspire-nav-text">{label}</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" style={{transform: open ? "rotate(180deg)" : undefined}}><path d="m6 9 6 6 6-6"/></svg>
