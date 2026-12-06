@@ -118,7 +118,7 @@ export default function NotificationsCenter() {
     window.location.assign(destination.href);
   }
   return <main className="nc"><style>{styles}</style><div className="nc-layout"><aside className="nc-sidebar"><div className="nc-brand">✳ Inspire Match<small>HIRE BETTER. INSPIRE MORE.</small></div><ATSNavigation className="nc-nav"/></aside>
-    <div className="nc-content">
+    <div className="nc-content ref-content-main">
       <header className="nc-header"><div><div className="nc-eyebrow">WORKSPACE / MOB-03</div><h1>Notifications Center</h1><p className="nc-muted">Review assigned work, urgent updates and approval reminders. Each action opens an authenticated workspace.</p></div>
       <div className="nc-buttons"><button className="nc-btn secondary" onClick={load} disabled={loading}>↻ Refresh</button><button className="nc-btn" onClick={markAll} disabled={!unread||!!working}>{working==="all"?"Updating...":"Mark all as read"}</button></div></header>
       {error&&<div className="nc-alert" role="alert">{error}</div>}
