@@ -192,8 +192,8 @@ export default function JobDetailsPage() {
                 <div className="jd-account"><span className="jd-avatar">IM</span><span>Inspire Match<small>Talent Intelligence</small></span></div>
               </div>
           </header>
-          <main className="jd-main">
-            <div className="jd-topbar">
+          <main className="jd-main ref-content-main">
+            <div className="jd-topbar ref-module-head">
               <div>
                 <div className="jd-eyebrow">Workspace / Jobs / Details</div>
                 <p className="jd-page-subtitle">Requisition details and hiring requirements</p>
