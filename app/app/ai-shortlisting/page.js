@@ -1088,7 +1088,7 @@ job_id: selectedJobId ? Number(selectedJobId) : null,
   </div>
 
   {/* PREMIUM WORKSPACE TOPBAR */}
-  <header className="im-workspace-topbar">
+  <header className="im-workspace-topbar ref-module-head">
    
 <div className="im-workspace-heading">
   <span className="im-workspace-kicker">
