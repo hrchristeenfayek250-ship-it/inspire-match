@@ -1057,7 +1057,7 @@ export default function PipelinePage() {
           <div className="pl-content">
             {/* HEADER */}
 
-            <header className="pl-header im9-module-banner">
+            <header className="pl-header ref-module-head">
               <div>
                 <div className="pl-breadcrumb">
                   Workspace
@@ -1114,7 +1114,7 @@ export default function PipelinePage() {
 
             {/* PIPELINE METRICS */}
 
-            <div className="pl-metrics im9-summary-strip">
+            <div className="pl-metrics ref-kpi-row">
               <Metric
                 label="Total Candidates"
                 value={loading ? "—" : metrics.total}
