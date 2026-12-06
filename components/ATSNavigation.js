@@ -175,7 +175,7 @@ export default function ATSNavigation({
         {groups.map(([label, paths], index) => {
           const items = visibleNavigation.filter(([, href]) => paths.includes(href));
           if (!items.length) return null;
-          const open = expanded[label] ?? items.some(([, href]) => isActive(href));
+          const open = items.some(([, href]) => isActive(href)) || (expanded[label] ?? false);
           return <div key={label}>
             <button type="button" className="inspire-nav-more" aria-expanded={open}
               aria-controls={navId + "-" + index}
