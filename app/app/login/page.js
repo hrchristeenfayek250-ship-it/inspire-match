@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import "./approved-login.css";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
@@ -107,23 +108,13 @@ export default function LoginPage() {
 
 
   return (
-    <main className="im2-auth-page">
+    <main className="im2-auth-page im12-login">
       <section className="im2-auth-story" aria-label="Inspire Match introduction">
         <Link href="/" className="im2-auth-brand">
           <span className="im2-auth-monogram" aria-hidden="true">I</span>
           <span>INSPIRE <b>MATCH</b><small>BY HIRE &amp; INSPIRE</small></span>
         </Link>
-        <div className="im2-auth-story-content">
-          <span className="im2-auth-overline">A BETTER WAY TO HIRE</span>
-          <h2>Exceptional talent.<br /><em>Beautifully connected.</em></h2>
-          <p>Everything your team needs to discover talent, manage decisions and move hiring forward — in one thoughtfully designed workspace.</p>
-          <div className="im2-auth-story-line" aria-hidden="true"><span /></div>
-          <div className="im2-auth-story-points">
-            <span><span aria-hidden="true">✧</span> Intelligent matching</span>
-            <span><span aria-hidden="true">◈</span> Connected workflows</span>
-            <span><span aria-hidden="true">◎</span> Confident decisions</span>
-          </div>
-        </div>
+        <div className="im2-auth-story-content"><span className="im2-auth-overline">YOUR HIRING OPERATING SYSTEM</span><h2>Great hiring.<br/><em>One connected workspace.</em></h2><p>Manage your recruitment journey with clarity.</p><div className="im12-preview"><div className="im12-preview-head">Candidate pipeline <small>Illustrative preview</small></div><div className="im12-columns">{["Applied","Screening","Interview"].map((stage,i)=><div key={stage}><strong>{stage}</strong>{Array.from({length:2},(_,j)=><div className="im12-mini" key={j}><i/><span/><small style={{width:(75-i*10+j*5)+"%"}}/></div>)}</div>)}</div></div></div>
         <div className="im2-auth-story-footer">
           <span>HIRE BETTER. INSPIRE MORE.</span>
           <span>INSPIRE MATCH ATS</span>
