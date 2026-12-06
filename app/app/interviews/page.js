@@ -2147,25 +2147,14 @@ jobTitle: jobs[jobId] || "Unknown Job",
 
       <main className="interviews-content">
 
-        <Link
-          href="/app/dashboard"
-          style={{ color: "#315f50" }}
-        >
-          ← Dashboard
-        </Link>
-
-        <h1 style={{ marginBottom: 8 }}>
-          Interview Management
-        </h1>
-
-        <p style={{ color: "#64748b", marginBottom: 26 }}>
-          Schedule interviews and manage your recruitment
-          process.
-        </p>
-        <a href="#smart-scheduling" style={{display:"inline-flex",alignItems:"center",gap:10,padding:"13px 19px",background:"#176848",color:"#fff",fontWeight:800,borderRadius:10,textDecoration:"none",marginBottom:22}}>
-          📅 Open Smart Scheduling · INT-04
-        </a>
-        <p style={{fontSize:12,color:"#627d6b",margin:"-10px 0 22px"}}>Jump directly to scheduling, conflict warnings and the interview booking form.</p>
+        <header className="im5-interviews-heading">
+          <div>
+            <span className="im5-page-eyebrow">HIRING WORKSPACE / INTERVIEWS</span>
+            <h1>Interviews</h1>
+            <p>Schedule, evaluate and track hiring conversations.</p>
+          </div>
+          <a href="#smart-scheduling" className="im5-interview-action">Schedule interview <span aria-hidden="true">→</span></a>
+        </header>
 
         {error && (
           <div
@@ -2225,14 +2214,9 @@ jobTitle: jobs[jobId] || "Unknown Job",
   >
     {[
       ["Total Interviews", interviewAnalytics.total],
-      ["Completed", interviewAnalytics.completed],
       ["Scheduled", interviewAnalytics.scheduled],
-      ["Cancelled", interviewAnalytics.cancelled],
-      ["No Shows", interviewAnalytics.noShow],
+      ["Completed", interviewAnalytics.completed],
       ["Completion Rate", `${interviewAnalytics.completionRate}%`],
-      ["Proceed Decisions", interviewAnalytics.proceed],
-      ["Hold Decisions", interviewAnalytics.hold],
-      ["Reject Decisions", interviewAnalytics.rejected],
     ].map(([label, value]) => (
       <div
         key={label}

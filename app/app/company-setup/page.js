@@ -75,7 +75,7 @@ export default function CompanySetupPage() {
   }, []);
 
   return (
-    <main
+    <main className="im7-setup"
       style={{
         minHeight: "100vh",
         background: "#f5f8f6",
