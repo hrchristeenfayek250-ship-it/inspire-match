@@ -1193,7 +1193,7 @@ async function loadHiringManagers() {
           <div className="jm-content">
             {/* PAGE HEADER */}
 
-            <header className="jm-header im9-module-banner">
+            <header className="jm-header ref-module-head">
               <div>
                 <div className="jm-breadcrumb">
                   Workspace
@@ -1275,7 +1275,7 @@ async function loadHiringManagers() {
 
             {/* JOB ANALYTICS */}
 
-            <div className="jm-stats im9-summary-strip">
+            <div className="jm-stats ref-kpi-row">
               <Metric
                 label="Total Jobs"
                 value={loading ? "—" : stats.total}
