@@ -136,7 +136,7 @@ export default function HiringManagerPage() {
           <p className="hm-muted">Hiring Manager · Restricted Workspace</p>
         </aside>
         <div className="hm-main">
-          <div className="hm-top">
+          <div className="hm-top ref-module-head">
             <div><div className="hm-eyebrow">Hiring manager workspace</div>
               <h1>My Hiring Reviews</h1>
               <p className="hm-muted">Assigned jobs and offer decisions in one place. No compensation details.</p></div>
@@ -150,13 +150,13 @@ export default function HiringManagerPage() {
           {loading ? <p className="hm-muted" style={{marginTop:30}}>Checking your access and assigned decisions…</p> :
            !error ? <>
             <div className="hm-hero"><h2>Focused hiring. Better decisions.</h2><p>See work assigned to you and action pending offer approvals.</p></div>
-            <div className="hm-stats">
+            <div className="hm-stats ref-kpi-row">
               <div className="hm-stat"><span>Jobs assigned to me</span><strong>{jobsError ? "—" : visibleJobs.length}</strong></div>
               <div className="hm-stat"><span>Job offers awaiting approval</span><strong>{visibleOffers.length}</strong></div>
               <div className="hm-stat"><span>Active assigned jobs</span><strong>{activeJobs}</strong></div>
             </div>
             <nav className="hm-tabs" aria-label="Hiring workspace sections">{[["all","All"],["jobs","Assigned Jobs"],["candidates","Candidate Reviews"],["offers","Job Offers"]].map(([id,label])=><button key={id} type="button" className={workspaceTab===id?"active":""} onClick={()=>setWorkspaceTab(id)}>{label}</button>)}</nav>
-            {(workspaceTab==="all" || workspaceTab==="jobs") && <section className="hm-panel">
+            {(workspaceTab==="all" || workspaceTab==="jobs") && <section className="hm-panel ref-panel">
               <div className="hm-panel-head"><h2>My Assigned Jobs</h2>{designPreview && <span className="hm-sample">SAMPLE</span>}</div>
               <div className="hm-filters"><input aria-label="Search jobs" placeholder="Search job title, department or location" value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="Filter by job" value={jobFilter} onChange={e=>setJobFilter(e.target.value)}><option value="all">All jobs</option>{visibleJobs.map(j=><option key={j.job_id} value={j.job_id}>{j.job_title}</option>)}</select><select aria-label="Filter by status" value={statusFilter} onChange={e=>setStatusFilter(e.target.value)}><option value="all">All statuses</option><option value="active">Active</option><option value="paused">Paused</option><option value="closed">Closed</option></select></div>
               {jobsError && !designPreview ? <div className="hm-empty">Secure Assigned Jobs access has not yet been activated in Supabase.</div> :
