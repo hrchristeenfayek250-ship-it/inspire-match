@@ -405,3 +405,33 @@
  .im6-page :is(.cp-panel,.hm-panel,.ac-panel,.ic-panel) {padding:14px !important;}
  .im6-page :is(.cp-header,.hm-top,.ac-hero,.ic-heading) h1 {font-size:23px !important;}
 }
+
+
+/* Final consistency pass — avoid double breadcrumbs and overflow without hiding actions. */
+.im6-page :is(.jm-breadcrumb,.imc-breadcrumb,.pl-breadcrumb,.am-breadcrumb,.tm-breadcrumb,
+ .ir-breadcrumb,.cp-breadcrumb,.jd-breadcrumb,.ops-breadcrumb,.ic-breadcrumb) {
+ display:none !important;
+}
+.im6-page :is(.im-content > .im-top,.jm-content > .jm-header,.imc-content > .imc-header,
+ .pl-content > .pl-header,.am-content > .am-header) {
+ align-items:flex-start !important;gap:16px !important;
+}
+.im6-page .im-content > .im-top > div:first-child > div:first-child {
+ /* Dashboard's built-in breadcrumb duplicates the shared top bar. */
+ display:none !important;
+}
+.im6-page :is(.im-top,.jm-header,.imc-header,.pl-header,.am-header,.ir-header,
+ .im5-offers-heading,.im5-interviews-heading) :is(p,small) {
+ color:#807782 !important;
+}
+.im6-page :is(.jm-content,.imc-content,.pl-content,.am-content,.tm-content,.ir-workspace,
+ .cp-workspace,.ops-main,.offers-content,.interviews-content,.im-home-content,
+ .jd-workspace,.ex-workspace,.hm-main) {overflow-wrap:break-word;}
+.im6-page :is(.jm-job-list,.imc-candidate-list,.am-list,.pl-board-scroll,.ir-workspace) {min-width:0;max-width:100%;}
+.im6-page :is(.jm-form-grid,.imc-filter-grid,.ic-form,.rt-form) > * {min-width:0;}
+@media(max-width:700px) {
+ .im6-page :is(.im-top,.jm-header,.imc-header,.pl-header,.am-header,.ir-header,
+  .im5-offers-heading,.im5-interviews-heading) {flex-wrap:wrap !important;}
+ .im6-page :is(.jm-actions,.imc-actions,.am-actions,.ir-controls) {flex-wrap:wrap;max-width:100%;}
+ .im6-page :is(.jm-form-grid,.imc-filter-grid) {grid-template-columns:minmax(0,1fr) !important;}
+}
